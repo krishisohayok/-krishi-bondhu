@@ -518,10 +518,9 @@ if (humidity >= 85) {
 async function loadWeather() {
   const district = document.getElementById("district");
   const status = document.getElementById("weatherStatus");
-  const lang = document.getElementById("language").value;
+  const lang = document.getElementById("language").value || document.documentElement.lang || "bn";
   if (!district || !status) return;
 
-  const lang = document.documentElement.lang || "bn";
   const t = weatherText[lang] || weatherText.bn;
 
   status.textContent = t.loading;
@@ -530,7 +529,7 @@ async function loadWeather() {
     const [lat, lon] = district.value.split(",").map(Number);
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&forecast_days=3&timezone=auto`;
-    status.textContent = "API-তে যোগাযোগ করা হচ্ছে...";
+    status.textContent = t.loading;
     const response = await fetch(url);
     console.log("Weather API:", response.status);
 
@@ -586,7 +585,7 @@ async function loadWeather() {
       `;
     });
 
-    status.textContent = "";
+    status.textContent = t.success;
   } catch (error) {
     status.textContent = t.error;
   }
