@@ -27,6 +27,12 @@ h2{color:#126b38}
 .card h3{font-size:17px;color:#126b38}
 .card p{font-size:13px;line-height:1.6}
 .card a{color:#126b38;font-weight:bold;text-decoration:none}
+/* Make the complete service card tappable on mobile, while retaining its link text. */
+.card{position:relative;cursor:pointer}
+.card a{position:static;display:inline-block}
+.card a::after{content:"";position:absolute;inset:0;z-index:2}
+.card a:focus-visible::after{outline:3px solid #126b38;outline-offset:3px;border-radius:13px}
+
 .notice{background:#fff6dc;padding:14px;border-radius:10px;font-size:13px;line-height:1.6}
 footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:13px}
 
@@ -214,31 +220,31 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
       <div class="emoji">💹</div>
       <h3 id="t2">ফসলের বাজারদর</h3>
       <p id="d2">বিভিন্ন ফসলের বাজারদর খুঁজে দেখুন।</p>
-      <a href="https://sufalbangla.wb.gov.in/sufalbanglaPortal/showPriceList" id="l2" target="_self">বাজারদর দেখুন →</a>
+      <a href="https://wbcadc-com.translate.goog/market-rates/?_x_tr_sl=en&_x_tr_tl=bn&_x_tr_hl=bn&_x_tr_pto=sge" target="_self" id="l2">বাজারদর দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🏛️</div>
       <h3 id="t3">সরকারি প্রকল্প</h3>
       <p id="d3">কৃষকদের সরকারি প্রকল্প ও সুবিধা জানুন।</p>
-      <a href="https://matirkatha.wb.gov.in/" id="l3" target="_self">প্রকল্প দেখুন →</a>
+      <a href="https://matirkatha.wb.gov.in/" target="_self" id="l3">প্রকল্প দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🌾</div>
       <h3 id="t4">চাষাবাদ</h3>
       <p id="d4">বিভিন্ন ফসলের চাষ পদ্ধতি সম্পর্কে জানুন।</p>
-      <a href="https://matirkatha.wb.gov.in/" id="l4" target="_self">চাষ পদ্ধতি দেখুন →</a>
+      <a href="https://matirkatha.wb.gov.in/" target="_self" id="l4">চাষ পদ্ধতি দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🐛</div>
       <h3 id="t5">রোগবালাই</h3>
       <p id="d5">ফসলের রোগ ও প্রতিকার সম্পর্কে জানুন।</p>
-      <a href="https://matirkatha.wb.gov.in/" id="l5" target="_self">রোগবালাই দেখুন →</a>
+      <a href="https://matirkatha.wb.gov.in/" target="_self" id="l5">রোগবালাই দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🌱</div>
       <h3 id="t6">সার ও বীজ</h3>
       <p id="d6">সার ও বীজের সঠিক ব্যবহার সম্পর্কে জানুন।</p>
-      <a href="https://matirkatha.wb.gov.in/" id="l6" target="_self">সার ও বীজ দেখুন →</a>
+      <a href="https://matirkatha.wb.gov.in/" target="_self" id="l6">সার ও বীজ দেখুন →</a>
     </div>
   </div>
 
