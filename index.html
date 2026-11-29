@@ -260,8 +260,9 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 </style>
 <section id="cultivationModule" class="kb-module" aria-label="চাষাবাদ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
- <h2>🌾 বাংলা চাষাবাদ নির্দেশিকা</h2>
- <p>ফসল নির্বাচন করুন। এই নির্দেশিকা সাধারণ চাষের ধাপ ও পরিচর্যার জন্য। জমি, জাত ও মৌসুম অনুযায়ী স্থানীয় কৃষি বিশেষজ্ঞের পরামর্শ নিন।</p>
+ <h2>🌾 পশ্চিমবঙ্গের চাষাবাদ নির্দেশিকা</h2>
+ <div class="kb-info"><h3>পশ্চিমবঙ্গ, ভারত 🇮🇳</h3><p>এই বিভাগ পশ্চিমবঙ্গের কৃষকদের জন্য তৈরি। ধান, আলু, সরিষা, পাট, শসা, করলা ও টমেটোর মতো এ অঞ্চলে চাষ হওয়া ফসলের সাধারণ তথ্য দেওয়া হয়েছে।</p></div>
+ <p>ফসল নির্বাচন করুন। এই নির্দেশিকা পশ্চিমবঙ্গ, ভারতের চাষের ধাপ ও পরিচর্যার সাধারণ তথ্য। জমি, জাত ও মৌসুম অনুযায়ী স্থানীয় কৃষি বিশেষজ্ঞের পরামর্শ নিন।</p>
  <label for="cultivationCrop"><strong>ফসল নির্বাচন</strong></label>
  <select id="cultivationCrop" onchange="showCultivationGuide()">
   <option value="paddy">ধান</option><option value="potato">আলু</option><option value="mustard">সরিষা</option><option value="jute">পাট</option><option value="cucumber">শসা</option><option value="bittergourd">করলা</option><option value="tomato">টমেটো</option>
@@ -270,16 +271,18 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 </section>
 <section id="diseaseModule" class="kb-module" aria-label="রোগবালাই">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
- <h2>🐛 ফসলের রোগবালাই ও প্রতিকার</h2>
- <p>ফসল নির্বাচন করে লক্ষণ মিলিয়ে দেখুন। একই রকম লক্ষণ একাধিক কারণে হতে পারে—নিশ্চিত না হয়ে কীটনাশক ব্যবহার করবেন না।</p>
+ <h2>🐛 পশ্চিমবঙ্গের ফসলের রোগবালাই ও প্রতিকার</h2>
+ <div class="kb-info"><h3>পশ্চিমবঙ্গ, ভারত 🇮🇳</h3><p>এখানে ভারতীয়/পশ্চিমবঙ্গের ফসলের জন্য সাধারণ লক্ষণভিত্তিক পরামর্শ রয়েছে। রোগ নিশ্চিত করতে স্থানীয় কৃষি আধিকারিক বা কৃষি বিজ্ঞান কেন্দ্রের সাহায্য নিন।</p></div>
+ <p>পশ্চিমবঙ্গের প্রচলিত ফসল নির্বাচন করে লক্ষণ মিলিয়ে দেখুন। একই রকম লক্ষণ একাধিক কারণে হতে পারে—নিশ্চিত না হয়ে কীটনাশক ব্যবহার করবেন না।</p>
  <label for="diseaseCrop"><strong>ফসল নির্বাচন</strong></label>
  <select id="diseaseCrop" onchange="showDiseaseGuide()"><option value="paddy">ধান</option><option value="potato">আলু</option><option value="cucurbits">শসা/করলা/কুমড়ো জাতীয় ফসল</option><option value="mustard">সরিষা</option><option value="tomato">টমেটো</option></select>
  <div id="diseaseGuideContent"></div>
 </section>
 <section id="fertilizerModule" class="kb-module" aria-label="সার ও বীজ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
- <h2>🌱 সার ও বীজ—বাংলা নির্দেশিকা</h2>
- <p>সঠিক বীজ, মাটির পরীক্ষা ও সুষম সার ব্যবস্থাপনা ফলন এবং মাটির স্বাস্থ্য রক্ষায় সাহায্য করে।</p>
+ <h2>🌱 পশ্চিমবঙ্গের সার ও বীজ নির্দেশিকা</h2>
+ <div class="kb-info"><h3>পশ্চিমবঙ্গ, ভারত 🇮🇳</h3><p>সার ও বীজের তথ্য ভারতীয় কৃষি ব্যবস্থার জন্য। সারের মাত্রা মাটি পরীক্ষা এবং পশ্চিমবঙ্গ কৃষি দপ্তরের ফসলভিত্তিক সুপারিশ অনুযায়ী নির্ধারণ করুন।</p></div>
+ <p>পশ্চিমবঙ্গের জমি ও ফসল অনুযায়ী সঠিক বীজ, মাটির পরীক্ষা এবং সুষম সার ব্যবস্থাপনা ফলন ও মাটির স্বাস্থ্য রক্ষায় সাহায্য করে।</p>
  <label for="fertilizerCrop"><strong>ফসল নির্বাচন</strong></label>
  <select id="fertilizerCrop" onchange="showFertilizerGuide()"><option value="paddy">ধান</option><option value="potato">আলু</option><option value="mustard">সরিষা</option><option value="jute">পাট</option><option value="cucumber">শসা</option><option value="bittergourd">করলা</option><option value="tomato">টমেটো</option></select>
  <div id="fertilizerGuideContent"></div>
