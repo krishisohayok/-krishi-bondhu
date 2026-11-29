@@ -232,21 +232,58 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
       <div class="emoji">🌾</div>
       <h3 id="t4">চাষাবাদ</h3>
       <p id="d4">বিভিন্ন ফসলের চাষ পদ্ধতি সম্পর্কে জানুন।</p>
-      <a href="https://ais.gov.bd/" id="l4" target="_self">চাষ পদ্ধতি দেখুন →</a>
+      <a href="#cultivationModule" id="l4" target="_self" onclick="openKrishiModule('cultivationModule');return false;">চাষ পদ্ধতি দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🐛</div>
       <h3 id="t5">রোগবালাই</h3>
       <p id="d5">ফসলের রোগ ও প্রতিকার সম্পর্কে জানুন।</p>
-      <a href="https://ais.gov.bd/pages/krishi-kotha/%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0-%E0%A6%B0%E0%A7%8B%E0%A6%97-%E0%A6%93-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B0-da0253-6922d93fdbfbab28ce04a2ef" id="l5" target="_self">রোগবালাই দেখুন →</a>
+      <a href="#diseaseModule" id="l5" target="_self" onclick="openKrishiModule('diseaseModule');return false;">রোগবালাই দেখুন →</a>
     </div>
     <div class="card">
       <div class="emoji">🌱</div>
       <h3 id="t6">সার ও বীজ</h3>
       <p id="d6">সার ও বীজের সঠিক ব্যবহার সম্পর্কে জানুন।</p>
-      <a href="https://ais.gov.bd/pages/krishi-kotha/%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%BF%E0%A6%B0-%E0%A6%89%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%A4%E0%A6%BE-%E0%A6%93-%E0%A6%89%E0%A7%8E%E0%A6%AA%E0%A6%BE%E0%A6%A6%E0%A6%A8%E0%A6%B6%E0%A7%80%E0%A6%B2%E0%A6%A4%E0%A6%BE-%E0%A6%AC%E0%A7%83%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%A4%E0%A7%87-%E0%A6%B8%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%BF%E0%A6%A4-%E0%A6%B8%E0%A6%BE%E0%A6%B0-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AA%E0%A6%A8%E0%A6%BE-a25a32-6922d944dbfbab28ce04a7b2" id="l6" target="_self">সার ও বীজ দেখুন →</a>
+      <a href="#fertilizerModule" id="l6" target="_self" onclick="openKrishiModule('fertilizerModule');return false;">সার ও বীজ দেখুন →</a>
     </div>
   </div>
+
+
+<style>
+.kb-module{display:none;margin:22px 0;padding:18px;background:#fff;border-radius:16px;box-shadow:0 3px 14px #00000012;border:1px solid #e3eee2}
+.kb-module h2{margin-top:0;font-size:22px}.kb-module p,.kb-module li{line-height:1.75}
+.kb-module .kb-back{border:0;background:#126b38;color:#fff;padding:10px 15px;border-radius:9px;font-weight:bold;margin:0 0 15px;cursor:pointer}
+.kb-module select,.kb-module input{width:100%;min-height:44px;border:1px solid #cbdcc9;border-radius:9px;padding:10px;background:#fff;margin:7px 0 14px;font-size:16px}
+.kb-info{background:#eff8ed;border-radius:12px;padding:14px;margin:12px 0}.kb-info h3{margin:0 0 8px;color:#126b38;font-size:18px}
+.kb-warning{background:#fff5dc;border-left:4px solid #e7a329;padding:12px;border-radius:8px;line-height:1.7;margin-top:14px;font-size:14px}
+.kb-pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kb-pills span{background:#e8f3e5;padding:7px 10px;border-radius:20px;font-size:13px}
+</style>
+<section id="cultivationModule" class="kb-module" aria-label="চাষাবাদ">
+ <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
+ <h2>🌾 বাংলা চাষাবাদ নির্দেশিকা</h2>
+ <p>ফসল নির্বাচন করুন। এই নির্দেশিকা সাধারণ চাষের ধাপ ও পরিচর্যার জন্য। জমি, জাত ও মৌসুম অনুযায়ী স্থানীয় কৃষি বিশেষজ্ঞের পরামর্শ নিন।</p>
+ <label for="cultivationCrop"><strong>ফসল নির্বাচন</strong></label>
+ <select id="cultivationCrop" onchange="showCultivationGuide()">
+  <option value="paddy">ধান</option><option value="potato">আলু</option><option value="mustard">সরিষা</option><option value="jute">পাট</option><option value="cucumber">শসা</option><option value="bittergourd">করলা</option><option value="tomato">টমেটো</option>
+ </select>
+ <div id="cultivationGuideContent"></div>
+</section>
+<section id="diseaseModule" class="kb-module" aria-label="রোগবালাই">
+ <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
+ <h2>🐛 ফসলের রোগবালাই ও প্রতিকার</h2>
+ <p>ফসল নির্বাচন করে লক্ষণ মিলিয়ে দেখুন। একই রকম লক্ষণ একাধিক কারণে হতে পারে—নিশ্চিত না হয়ে কীটনাশক ব্যবহার করবেন না।</p>
+ <label for="diseaseCrop"><strong>ফসল নির্বাচন</strong></label>
+ <select id="diseaseCrop" onchange="showDiseaseGuide()"><option value="paddy">ধান</option><option value="potato">আলু</option><option value="cucurbits">শসা/করলা/কুমড়ো জাতীয় ফসল</option><option value="mustard">সরিষা</option><option value="tomato">টমেটো</option></select>
+ <div id="diseaseGuideContent"></div>
+</section>
+<section id="fertilizerModule" class="kb-module" aria-label="সার ও বীজ">
+ <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
+ <h2>🌱 সার ও বীজ—বাংলা নির্দেশিকা</h2>
+ <p>সঠিক বীজ, মাটির পরীক্ষা ও সুষম সার ব্যবস্থাপনা ফলন এবং মাটির স্বাস্থ্য রক্ষায় সাহায্য করে।</p>
+ <label for="fertilizerCrop"><strong>ফসল নির্বাচন</strong></label>
+ <select id="fertilizerCrop" onchange="showFertilizerGuide()"><option value="paddy">ধান</option><option value="potato">আলু</option><option value="mustard">সরিষা</option><option value="jute">পাট</option><option value="cucumber">শসা</option><option value="bittergourd">করলা</option><option value="tomato">টমেটো</option></select>
+ <div id="fertilizerGuideContent"></div>
+</section>
 
   <h2 id="noticeHeading">📢 গুরুত্বপূর্ণ ঘোষণা</h2>
 
@@ -273,7 +310,7 @@ welcome:"স্বাগতম কৃষি বন্ধুতে!",
 intro:"কৃষি সংক্রান্ত তথ্য, পরামর্শ, আবহাওয়া ও বাজারদর জানুন এক জায়গায়।",
 explore:"পরিষেবাগুলি দেখুন",heading:"🌱 আমাদের কৃষি পরিষেবা",
 titles:["আবহাওয়া","ফসলের বাজারদর","সরকারি প্রকল্প","চাষাবাদ","রোগবালাই","সার ও বীজ"],
-descs:["জেলা বেছে বর্তমান আবহাওয়া ও ৩ দিনের পূর্বাভাস দেখুন।","পশ্চিমবঙ্গের কৃষিপণ্যের দৈনিক বাজারদর দেখুন।","কৃষক বন্ধু, ফসল বীমা ও সরকারি কৃষি প্রকল্পের তথ্য দেখুন।","বাংলা কৃষি তথ্যভান্ডারে চাষ পদ্ধতি ও কৃষি পরামর্শ খুঁজুন।","বাংলায় ফসলের রোগবালাই ও প্রতিকার সম্পর্কে পড়ুন।","বাংলায় সুষম সার ব্যবস্থাপনা ও বীজ সংক্রান্ত কৃষি তথ্য দেখুন।"],
+descs:["জেলা বেছে বর্তমান আবহাওয়া ও ৩ দিনের পূর্বাভাস দেখুন।","পশ্চিমবঙ্গের কৃষিপণ্যের দৈনিক বাজারদর দেখুন।","কৃষক বন্ধু, ফসল বীমা ও সরকারি কৃষি প্রকল্পের তথ্য দেখুন।","অ্যাপের ভিতরে বাংলা ফসলভিত্তিক চাষ পদ্ধতি ও পরিচর্যা দেখুন।","ফসলের রোগ-পোকা, লক্ষণ ও সমন্বিত প্রতিকার বাংলায় জানুন।","ফসলভিত্তিক সার ব্যবস্থাপনা, বীজ নির্বাচন ও বীজ শোধনের তথ্য দেখুন।"],
 links:["আবহাওয়া দেখুন →","বাজারদর দেখুন →","প্রকল্প দেখুন →","চাষ পদ্ধতি দেখুন →","রোগবালাই দেখুন →","সার ও বীজ দেখুন →"],notice:"কৃষিকাজে কোনো নতুন ওষুধ বা সার ব্যবহারের আগে কৃষি বিশেষজ্ঞের পরামর্শ নিন।",
 footer:"কৃষকের ডিজিটাল বন্ধু | পশ্চিমবঙ্গ, ভারত"
 },
@@ -286,7 +323,7 @@ welcome:"कृषि बंधु में आपका स्वागत ह
 intro:"खेती की जानकारी, सलाह, मौसम और बाजार भाव एक ही जगह जानें।",
 explore:"सेवाएँ देखें",heading:"🌱 हमारी कृषि सेवाएँ",
 titles:["मौसम","फसल के बाजार भाव","सरकारी योजनाएँ","खेती","फसल रोग","खाद और बीज"],
-descs:["जिला चुनकर वर्तमान मौसम और 3 दिन का पूर्वानुमान देखें।","पश्चिम बंगाल के कृषि उत्पादों के दैनिक बाजार भाव देखें।","कृषक बंधु, फसल बीमा और सरकारी कृषि योजनाओं की जानकारी देखें।","माटिर कथा पोर्टल पर फसल के अनुसार खेती की विधि और सलाह जानें।","फसलों के रोग-कीट और उनके नियंत्रण की जानकारी देखें।","बीज, खाद और मिट्टी के स्वास्थ्य से जुड़ी कृषि जानकारी देखें।"],
+descs:["जिला चुनकर वर्तमान मौसम और 3 दिन का पूर्वानुमान देखें।","पश्चिम बंगाल के कृषि उत्पादों के दैनिक बाजार भाव देखें।","कृषक बंधु, फसल बीमा और सरकारी कृषि योजनाओं की जानकारी देखें।","ऐप के अंदर फसल के अनुसार खेती की विधि और सलाह देखें।","फसलों के रोग-कीट और उनके नियंत्रण की जानकारी देखें।","बीज, खाद और मिट्टी के स्वास्थ्य से जुड़ी कृषि जानकारी देखें।"],
 links:["मौसम देखें →","बाजार भाव देखें →","योजनाएँ देखें →","खेती की विधि देखें →","रोग-कीट देखें →","खाद और बीज देखें →"],notice:"नई दवा या खाद का उपयोग करने से पहले कृषि विशेषज्ञ से सलाह लें।",
 footer:"किसानों का डिजिटल मित्र | पश्चिम बंगाल, भारत"
 },
@@ -299,7 +336,7 @@ welcome:"Welcome to Krishi Bondhu!",
 intro:"Find farming information, advice, weather and market prices in one place.",
 explore:"Explore Services",heading:"🌱 Our Agriculture Services",
 titles:["Weather","Crop Market Prices","Government Schemes","Farming","Crop Diseases","Fertilizers & Seeds"],
-descs:["Choose your district to see current weather and a 3-day forecast.","View daily agricultural produce prices in West Bengal.","Find information on Krishak Bandhu, crop insurance and government schemes.","Explore crop-wise cultivation methods and farming advice on Matir Katha.","Find agriculture information on crop pests, diseases and their management.","Find information about seeds, fertilizers and soil health."],
+descs:["Choose your district to see current weather and a 3-day forecast.","View daily agricultural produce prices in West Bengal.","Find information on Krishak Bandhu, crop insurance and government schemes.","View Bengali crop-wise cultivation guides inside the app.","Find agriculture information on crop pests, diseases and their management.","Find information about seeds, fertilizers and soil health."],
 links:["Check Weather →","View Market Prices →","View Schemes →","Cultivation Guide →","Pest & Disease Guide →","Seeds & Fertilizers →"],notice:"Consult an agriculture expert before using any new pesticide or fertilizer.",
 footer:"Farmers' Digital Friend | West Bengal, India"
 }
@@ -600,6 +637,47 @@ async function loadWeather() {
 updateWeatherLanguage();
 loadWeather();
       
+
+// Krishi Bondhu: self-contained Bengali crop modules (no external page required).
+const kbCultivationData={
+ paddy:{title:'ধান চাষের ধাপ',season:'আমন, বোরো ও আউশ—মৌসুম অনুযায়ী জাত নির্বাচন করুন।',steps:['স্থানীয় মাটি ও মৌসুম অনুযায়ী অনুমোদিত/বিশ্বস্ত উৎসের জাত বেছে নিন।','জমি ভালোভাবে তৈরি করুন; জমিতে অতিরিক্ত জল জমে থাকলে নিষ্কাশনের ব্যবস্থা রাখুন।','নার্সারিতে সুস্থ চারা তৈরি করুন অথবা উপযুক্ত পদ্ধতিতে বীজ বপন করুন।','চারা রোপণের সময় গাছের দূরত্ব ও চারার বয়স জাত ও পদ্ধতি অনুযায়ী রাখুন।','আগাছা নিয়ন্ত্রণ, সুষম সার ও পর্যায়ক্রমে জল ব্যবস্থাপনা করুন।','শীষ আসা ও দানা ভরার সময় জমি পর্যবেক্ষণ করুন; কাটার আগে দানা পরিপক্ব হতে দিন।'],care:'জমিতে দীর্ঘ সময় অনিয়ন্ত্রিত জল জমিয়ে রাখবেন না। রোগ-পোকার লক্ষণ নিয়মিত দেখুন।'},
+ potato:{title:'আলু চাষের ধাপ',season:'শীতকালীন উপযোগী সময়ে স্থানীয়ভাবে সুপারিশকৃত জাত লাগান।',steps:['রোগমুক্ত, প্রত্যয়িত বা নির্ভরযোগ্য উৎসের বীজ আলু সংগ্রহ করুন।','ঝুরঝুরে, জলনিকাশযুক্ত জমি তৈরি করুন; জল দাঁড়ানো এড়ান।','বীজ আলুর আকার ও জাত অনুযায়ী রোপণ দূরত্ব রাখুন।','গাছের গোড়ায় মাটি তুলে দিন (earthing up) যাতে কন্দ সবুজ না হয়।','মাটির আর্দ্রতা দেখে সেচ দিন; অতিরিক্ত জল ও জলাবদ্ধতা এড়ান।','পাতা হলুদ হওয়া ও গাছ পরিপক্ব হলে কন্দের খোসা শক্ত হওয়ার পর সাবধানে তুলুন।'],care:'আলুর রোগমুক্ত বীজ এবং জলনিকাশ খুব গুরুত্বপূর্ণ। আক্রান্ত গাছ/কন্দ আলাদা করুন।'},
+ mustard:{title:'সরিষা চাষের ধাপ',season:'শীতের উপযোগী সময়ে স্থানীয় সুপারিশকৃত জাত বপন করুন।',steps:['পরিষ্কার, মানসম্মত বীজ নিন এবং বপনের আগে বীজের প্যাকেটের নির্দেশ পড়ুন।','মাটি ঝুরঝুরে করে সমান জমিতে সরু লাইনে বপন করুন।','অতিরিক্ত ঘন চারা হলে নির্দিষ্ট দূরত্ব রেখে পাতলা করুন।','প্রাথমিক পর্যায়ে আগাছা নিয়ন্ত্রণ করুন।','মাটির আর্দ্রতা ও বৃষ্টির অবস্থা দেখে প্রয়োজনমতো সেচ দিন।','শুঁটি হলুদ/বাদামি ও দানা পরিপক্ব হলে উপযুক্ত সময়ে কাটুন।'],care:'ফুলের সময় মৌমাছি ও অন্যান্য পরাগবাহীর উপস্থিতি বিবেচনা করে কীটনাশক ব্যবহারে সতর্ক থাকুন।'},
+ jute:{title:'পাট চাষের ধাপ',season:'স্থানীয় বৃষ্টি ও জমির আর্দ্রতা অনুযায়ী বপনের সময় ঠিক করুন।',steps:['উপযোগী পাটের জাত ও পরিষ্কার বীজ নির্বাচন করুন।','জমি ভালোভাবে চাষ দিয়ে সমান করুন এবং জলনিকাশের ব্যবস্থা রাখুন।','সারি করে বপন করলে পরিচর্যা ও আগাছা নিয়ন্ত্রণ সহজ হয়।','চারা ঘন হলে পাতলা করুন এবং প্রাথমিক আগাছা পরিষ্কার করুন।','বৃষ্টির অভাব হলে জমির আর্দ্রতা পর্যবেক্ষণ করুন; জলাবদ্ধতা এড়ান।','স্থানীয়ভাবে সুপারিশকৃত বয়সে গাছ কাটুন এবং পরিষ্কার জলে পচন/রেটিং করুন।'],care:'পাটের আঁশের মানের জন্য কাটার বয়স, পরিষ্কার জল ও সঠিক রেটিং গুরুত্বপূর্ণ।'},
+ cucumber:{title:'শসা চাষের ধাপ',season:'শীতকালীন/গ্রীষ্মকালীন জাত ও বপনের সময় স্থানীয় আবহাওয়া অনুযায়ী বেছে নিন।',steps:['বিশ্বস্ত উৎসের জাত/হাইব্রিড বীজ নিন; বীজের প্যাকেটের নির্দেশ মানুন।','ঝুরঝুরে, জৈব পদার্থসমৃদ্ধ ও জলনিকাশযুক্ত জমি বা বেড তৈরি করুন।','বীজ/চারা উপযুক্ত দূরত্বে লাগান; মাটির আর্দ্রতা বজায় রাখুন।','মাচা দিলে ফল পরিষ্কার থাকে ও গাছ পর্যবেক্ষণ সহজ হয়।','ফুল ও ফল ধরার সময় নিয়মিত আর্দ্রতা দিন; জলাবদ্ধতা এড়ান।','ফল কোমল অবস্থায় নিয়মিত সংগ্রহ করুন; অতিরিক্ত পাকা ফল গাছে রাখবেন না।'],care:'সাদা মাছি, ফলমাছি ও পাতার মোজাইক লক্ষণ নিয়মিত দেখুন। আক্রান্ত গাছ দ্রুত আলাদা করুন।'},
+ bittergourd:{title:'করলা চাষের ধাপ',season:'উপযুক্ত মৌসুম ও জাত নির্বাচন করে বপন করুন; অতিবৃষ্টি/জলাবদ্ধতা এড়ান।',steps:['বিশ্বস্ত উৎসের করলার বীজ নির্বাচন করুন; বপনের আগে প্যাকেটের নির্দেশ পড়ুন।','জৈব পদার্থসমৃদ্ধ, জলনিকাশযুক্ত জমিতে বেড/গর্ত তৈরি করুন।','গাছের বৃদ্ধির জন্য মজবুত মাচা বা জাল বসান।','লতা ওঠার সময় নিয়মিত গাছ বাঁধুন এবং আগাছা পরিষ্কার করুন।','ফুল-ফল ধরার সময় মাটির আর্দ্রতা স্থির রাখুন; অতিরিক্ত জল দেবেন না।','ফল উপযুক্ত আকারে নিয়মিত তুলুন এবং গাছের রোগ-পোকা পর্যবেক্ষণ করুন।'],care:'সাদা মাছি ও মোজাইক/পাতা কুঁকড়ে যাওয়ার লক্ষণ থাকলে আক্রান্ত গাছ সরিয়ে ফেলুন এবং বাহক পোকা পর্যবেক্ষণ করুন।'},
+ tomato:{title:'টমেটো চাষের ধাপ',season:'স্থানীয় মৌসুমে তাপমাত্রা সহনশীল জাত বেছে নিন।',steps:['রোগমুক্ত বীজ/চারা নির্ভরযোগ্য উৎস থেকে নিন।','উঁচু বেড ও জলনিকাশযুক্ত জমি তৈরি করুন।','চারা রোপণের পর প্রয়োজনমতো খুঁটি/সাপোর্ট দিন।','মাটির আর্দ্রতা বজায় রাখুন; পাতায় দীর্ঘক্ষণ জল থাকা কমান।','আগাছা পরিষ্কার করুন এবং ফল ছিদ্রকারী পোকার লক্ষণ দেখুন।','ফল রঙ ধরলে বাজার/ব্যবহারের উপযোগী পর্যায়ে সংগ্রহ করুন।'],care:'পাতা ও ফল নিয়মিত পরীক্ষা করুন; আক্রান্ত ফল জমিতে ফেলে রাখবেন না.'}
+};
+const kbDiseaseData={
+ paddy:[['পাতায় বাদামি/ধূসর দাগ ও মাঝখানে ছাই রঙ','সম্ভাব্য ব্লাস্ট/পাতার দাগ রোগ। আক্রান্ত অংশ ও জমির আর্দ্রতা পর্যবেক্ষণ করুন; অতিরিক্ত নাইট্রোজেন এড়িয়ে চলুন। রোগ ছড়ালে স্থানীয় কৃষি আধিকারিকের কাছে নমুনা দেখান।'],['পাতা হলুদ, গোড়া/শীষ শুকিয়ে যাওয়া','পানি, পুষ্টি, পোকা বা রোগ—একাধিক কারণ হতে পারে। জমির জলস্তর ও গাছের গোড়া পরীক্ষা করুন; নিশ্চিত রোগ নির্ণয় ছাড়া ওষুধ দেবেন না।'],['গাছের গোড়ায় কাণ্ড কাটা/মরা চারা','কাণ্ডছিদ্রকারী পোকা বা অন্যান্য ক্ষতি হতে পারে। আক্রান্ত গাছ পর্যবেক্ষণ করুন, অবশিষ্টাংশ পরিষ্কার রাখুন এবং স্থানীয় পরামর্শ নিন।']],
+ potato:[['পাতায় দ্রুত ছড়ানো জলভেজা/বাদামি দাগ','লেট ব্লাইটের সম্ভাবনা। আক্রান্ত গাছ/পাতা চিহ্নিত করুন, জমিতে জলাবদ্ধতা এড়ান এবং রোগ ছড়ালে কৃষি বিশেষজ্ঞের পরামর্শ নিন।'],['পাতা কুঁকড়ে যাওয়া বা গাছ খর্ব','ভাইরাস/সাদা মাছি/পুষ্টির সমস্যা হতে পারে। আক্রান্ত গাছ আলাদা করুন, বাহক পোকা পর্যবেক্ষণ করুন এবং রোগমুক্ত বীজ ব্যবহার করুন।'],['কন্দে পচন বা দাগ','ক্ষত, জলাবদ্ধতা বা সংরক্ষণজনিত সমস্যা হতে পারে। ক্ষতিগ্রস্ত কন্দ আলাদা করুন; শুকনো, বাতাস চলাচলকারী স্থানে সংরক্ষণ করুন।']],
+ cucurbits:[['পাতা হলুদ-সবুজ মোজাইক, কুঁকড়ে যাওয়া','ভাইরাসের লক্ষণ হতে পারে; সাদা মাছি/জাব পোকা বাহক হতে পারে। আক্রান্ত গাছ তুলে দূরে নষ্ট করুন, আগাছা নিয়ন্ত্রণ করুন ও বাহক পোকা পর্যবেক্ষণ করুন।'],['ফলে ছিদ্র, পচন বা কুঁচকে যাওয়া','ফলমাছি/অন্যান্য পোকার সম্ভাবনা। আক্রান্ত ফল সংগ্রহ করে নষ্ট করুন, ফলমাছি পর্যবেক্ষণ ফাঁদ ব্যবহার করতে পারেন এবং পরিষ্কার পরিচ্ছন্নতা বজায় রাখুন।'],['পাতায় সাদা গুঁড়োর মতো আস্তরণ','পাউডারি মিলডিউ হতে পারে। আক্রান্ত পাতা পর্যবেক্ষণ করুন, গাছের ভিড় কমান, বাতাস চলাচল বাড়ান এবং স্থানীয় বিশেষজ্ঞের পরামর্শ নিন।']],
+ mustard:[['পাতা/কুঁড়িতে ছোট সবুজ বা কালো পোকা','জাব পোকা হতে পারে। আক্রান্ত অংশ পর্যবেক্ষণ করুন, উপকারী পোকা রক্ষা করুন এবং প্রয়োজনে কৃষি আধিকারিকের পরামর্শ নিন।'],['পাতায় গোল/অনিয়মিত বাদামি দাগ','পাতার দাগ রোগ হতে পারে। আক্রান্ত অবশিষ্টাংশ সরান, অতিরিক্ত ঘন গাছ কমান এবং রোগ নিশ্চিত করুন।']],
+ tomato:[['ফলে ছিদ্র বা ভিতরে খাওয়া দাগ','ফলছিদ্রকারী পোকার সম্ভাবনা। আক্রান্ত ফল তুলে নষ্ট করুন, নিয়মিত পর্যবেক্ষণ করুন এবং প্রয়োজনে ফেরোমন ট্র্যাপ/সমন্বিত ব্যবস্থাপনা নিন।'],['পাতা কুঁকড়ে যাওয়া ও হলুদ হওয়া','ভাইরাস, সাদা মাছি বা জল/পুষ্টির সমস্যা হতে পারে। আক্রান্ত চারা আলাদা করুন, বাহক পোকা দেখুন এবং রোগমুক্ত চারা ব্যবহার করুন।'],['ফলের নিচে কালো দাগ','ব্লসম-এন্ড রট হতে পারে; অনিয়মিত জল বা ক্যালসিয়াম গ্রহণের সমস্যা যুক্ত থাকতে পারে। সেচ নিয়মিত করুন এবং মাটির পরীক্ষা/পরামর্শ নিন।']]
+};
+const kbFertilizerData={
+ paddy:{seed:'বিশ্বস্ত উৎসের মানসম্মত, রোগমুক্ত বীজ বা চারা নিন। জাত নির্বাচন স্থানীয় মৌসুম ও জমির সঙ্গে মিলিয়ে করুন।',fert:'মাটির পরীক্ষা অনুযায়ী N-P-K ও অন্যান্য পুষ্টি দিন। নাইট্রোজেন ভাগে ভাগে প্রয়োগ করা হয়; জমির জল ও ফসলের বৃদ্ধির পর্যায় দেখে সময় নির্ধারণ করুন।',care:'জৈব সার/কম্পোস্ট পচা অবস্থায় ব্যবহার করুন। অতিরিক্ত ইউরিয়া দিলে গাছ নরম হয়ে রোগ-পোকার ঝুঁকি বাড়তে পারে।'},
+ potato:{seed:'রোগমুক্ত, প্রত্যয়িত বীজ আলু নিন। কাটা বীজ ব্যবহার করলে পরিচ্ছন্নতা ও শুকানোর নির্দেশ মেনে চলুন।',fert:'আলুর পুষ্টি চাহিদা মাটির পরীক্ষার ভিত্তিতে নির্ধারণ করুন। পটাশ ও অন্যান্য পুষ্টির ভারসাম্য কন্দের গুণমানে গুরুত্বপূর্ণ।',care:'কন্দ গঠনের সময় মাটির আর্দ্রতা স্থির রাখুন; জলাবদ্ধতা ও অপরিমিত সার এড়ান।'},
+ mustard:{seed:'পরিষ্কার ও উচ্চ অঙ্কুরোদগম ক্ষমতাসম্পন্ন বীজ নিন। বীজের জাত ও বপন সময় প্যাকেট/স্থানীয় সুপারিশে মিলিয়ে নিন।',fert:'মাটির পরীক্ষা অনুযায়ী ভিত্তি সার দিন; সালফারসহ অন্যান্য পুষ্টির ঘাটতি হলে পরীক্ষার ভিত্তিতে পূরণ করুন।',care:'অতিরিক্ত নাইট্রোজেনের বদলে সুষম পুষ্টি দিন এবং ফুলের সময় পরাগবাহী পোকা রক্ষা করুন।'},
+ jute:{seed:'বিশুদ্ধ জাতের বীজ ব্যবহার করুন; বীজের পরিচ্ছন্নতা ও অঙ্কুরোদগম পরীক্ষা করুন।',fert:'জমির উর্বরতা ও মাটির পরীক্ষার ভিত্তিতে সার নির্ধারণ করুন। অতিরিক্ত সার ও জলাবদ্ধতা এড়িয়ে চলুন।',care:'জৈব পদার্থ জমির গঠন উন্নত করতে সহায়ক; আগের ফসলের অবশিষ্টাংশ সঠিকভাবে ব্যবস্থাপনা করুন।'},
+ cucumber:{seed:'বিশ্বস্ত উৎসের শসার বীজ/হাইব্রিড নিন। বীজের প্যাকেটে থাকা মৌসুম, দূরত্ব ও অঙ্কুরোদগম নির্দেশ পড়ুন।',fert:'পচা কম্পোস্ট/জৈব সার জমি তৈরির সময় দিন। রাসায়নিক সার মাটির পরীক্ষা ও স্থানীয় সুপারিশ অনুযায়ী ভাগে ভাগে দিন।',care:'ফুল-ফল ধরার সময় সুষম পুষ্টি ও নিয়মিত জল জরুরি; অতিরিক্ত নাইট্রোজেন দিলে লতা বাড়লেও ফল কমতে পারে।'},
+ bittergourd:{seed:'বিশ্বস্ত উৎসের করলা বীজ নিন; স্থানীয়ভাবে উপযোগী জাত বেছে নিন। বীজ শোধন করলে প্যাকেট/বিশেষজ্ঞের নির্দেশ অনুসরণ করুন।',fert:'পচা জৈব সার মাটির সঙ্গে মিশিয়ে দিন। N-P-K ও মাইক্রোনিউট্রিয়েন্ট মাটির পরীক্ষা ও কৃষি দপ্তরের সুপারিশ অনুযায়ী প্রয়োগ করুন।',care:'মাচা, সঠিক দূরত্ব ও সুষম সার গাছের স্বাস্থ্য ভালো রাখতে সাহায্য করে। নির্দিষ্ট মাত্রা জমির মাটি ও জাতভেদে বদলায়।'},
+ tomato:{seed:'রোগমুক্ত চারা ও উপযুক্ত জাত নির্বাচন করুন। বীজ/চারা নির্ভরযোগ্য উৎস থেকে সংগ্রহ করুন।',fert:'মাটির পরীক্ষার ভিত্তিতে সুষম সার দিন। ক্যালসিয়ামসহ পুষ্টির ঘাটতি নিশ্চিত না করে আলাদা সার প্রয়োগ করবেন না।',care:'নিয়মিত সেচ, ভালো নিষ্কাশন ও মাটির আর্দ্রতার ওঠানামা কমানো ফলের গুণমান রক্ষায় সহায়ক।'}
+};
+function openKrishiModule(id){
+ document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');
+ const panel=document.getElementById(id); if(!panel)return;
+ panel.style.display='block';
+ if(id==='cultivationModule')showCultivationGuide();
+ if(id==='diseaseModule')showDiseaseGuide();
+ if(id==='fertilizerModule')showFertilizerGuide();
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeKrishiModule(){document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'});}
+function showCultivationGuide(){const d=kbCultivationData[document.getElementById('cultivationCrop').value];document.getElementById('cultivationGuideContent').innerHTML=`<div class="kb-info"><h3>${d.title}</h3><p><strong>মৌসুম:</strong> ${d.season}</p><ol>${d.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p><strong>বিশেষ যত্ন:</strong> ${d.care}</p></div><div class="kb-warning">এই তথ্য সাধারণ নির্দেশিকা। নির্দিষ্ট জাত, জমি ও মৌসুম অনুযায়ী স্থানীয় কৃষি আধিকারিক/KVK-এর পরামর্শ নিন।</div>`;}
+function showDiseaseGuide(){const d=kbDiseaseData[document.getElementById('diseaseCrop').value];document.getElementById('diseaseGuideContent').innerHTML=d.map(x=>`<div class="kb-info"><h3>🔎 ${x[0]}</h3><p>${x[1]}</p></div>`).join('')+`<div class="kb-warning">কোনও কীটনাশক/ছত্রাকনাশক ব্যবহার করলে কেবল ফসলের জন্য অনুমোদিত পণ্য, লেবেলের নির্দেশ ও সুরক্ষা ব্যবস্থা অনুসরণ করুন। এখানে নির্দিষ্ট রাসায়নিক মাত্রা দেওয়া হয়নি।</div>`;}
+function showFertilizerGuide(){const d=kbFertilizerData[document.getElementById('fertilizerCrop').value];document.getElementById('fertilizerGuideContent').innerHTML=`<div class="kb-info"><h3>🌾 বীজ নির্বাচন</h3><p>${d.seed}</p></div><div class="kb-info"><h3>🧪 সার ব্যবস্থাপনা</h3><p>${d.fert}</p></div><div class="kb-info"><h3>💧 পরিচর্যা</h3><p>${d.care}</p></div><div class="kb-warning">সারের নির্দিষ্ট মাত্রা মাটির পরীক্ষা, জমির উর্বরতা, ফসলের জাত ও ফলন লক্ষ্যের উপর নির্ভর করে। প্যাকেটের নির্দেশ এবং স্থানীয় কৃষি দপ্তরের সুপারিশ অনুসরণ করুন।</div>`;}
+
 </script>
 </body>
 </html>
