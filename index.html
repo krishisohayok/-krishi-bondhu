@@ -748,6 +748,8 @@ function showRegionalCropList(selectId,catIndex){
   };cropBox.appendChild(button);
  });
 }
+addWestBengalCropCatalog();
+
 function getRegionalCropName(key){return kbRegionalCropName[key]||key;}
 function regionalCropSelectedBanner(selectId,itemId){
  const name=getRegionalCropName(itemId),catIndex=kbRegionalCropCategory[itemId]??0;
@@ -758,6 +760,10 @@ function openKrishiModule(id){
  document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');
  const panel=document.getElementById(id); if(!panel)return;
  panel.style.display='block';
+ const pickerId=id==='cultivationModule'?'cultivationCrop':id==='diseaseModule'?'diseaseCrop':'fertilizerCrop';
+ const categoryBox=document.getElementById(pickerId+'Categories');
+ const cropBox=document.getElementById(pickerId+'Items');
+ if(categoryBox&&cropBox){categoryBox.hidden=false;cropBox.hidden=true;cropBox.innerHTML='';}
  if(id==='cultivationModule')document.getElementById('cultivationGuideContent').innerHTML='';
  if(id==='diseaseModule')document.getElementById('diseaseGuideContent').innerHTML='';
  if(id==='fertilizerModule')document.getElementById('fertilizerGuideContent').innerHTML='';
