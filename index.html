@@ -267,6 +267,10 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 .kb-picker-back{justify-content:flex-start;background:#eaf4e8;color:#176338;margin:0 0 8px;min-height:44px}
 .kb-crop-button{font-weight:500;background:#fff}
 .kb-selected-crop{background:#edf7eb;border:1px solid #cfe3cc;padding:11px 13px;border-radius:10px;margin:12px 0;font-weight:600;color:#176338}
+
+/* Crop details open as a separate front screen; the picker is hidden until Back. */
+#cultivationGuideContent,#diseaseGuideContent,#fertilizerGuideContent{scroll-margin-top:16px}
+.kb-selected-crop{position:sticky;top:0;z-index:5;background:var(--card-bg,#fff);padding:12px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 </style>
 <section id="cultivationModule" class="kb-module" aria-label="চাষাবাদ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -279,7 +283,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="cultivationCropItems" hidden></div>
  </div>
  <select id="cultivationCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="cultivationGuideContent"></div>
+ <div id="cultivationGuideContent" style="display:none"></div>
 </section>
 <section id="diseaseModule" class="kb-module" aria-label="রোগবালাই">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -292,7 +296,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="diseaseCropItems" hidden></div>
  </div>
  <select id="diseaseCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="diseaseGuideContent"></div>
+ <div id="diseaseGuideContent" style="display:none"></div>
 </section>
 <section id="fertilizerModule" class="kb-module" aria-label="সার ও বীজ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -305,7 +309,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="fertilizerCropItems" hidden></div>
  </div>
  <select id="fertilizerCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="fertilizerGuideContent"></div>
+ <div id="fertilizerGuideContent" style="display:none"></div>
 </section>
 
   <h2 id="noticeHeading">📢 গুরুত্বপূর্ণ ঘোষণা</h2>
@@ -757,17 +761,43 @@ function showRegionalCropList(selectId,catIndex){
   button.onclick=()=>{
    const select=document.getElementById(selectId);select.value=option.value;
    const contentId=selectId==='cultivationCrop'?'cultivationGuideContent':selectId==='diseaseCrop'?'diseaseGuideContent':'fertilizerGuideContent';
+   const content=document.getElementById(contentId);
+   const picker=categoryBox.closest('.kb-crop-picker');
+   if(picker)picker.style.display='none';
+   if(content){content.style.display='block';content.innerHTML='';}
    if(selectId==='cultivationCrop')showCultivationGuide();else if(selectId==='diseaseCrop')showDiseaseGuide();else showFertilizerGuide();
-   cropBox.hidden=true;categoryBox.hidden=false;
+   window.kbCropDetailState={selectId,contentId,catIndex,optionValue:option.value};
+   history.pushState({kbCropDetail:true,selectId,contentId,catIndex,optionValue:option.value},'','#crop-detail');
+   if(content)content.scrollIntoView({behavior:'smooth',block:'start'});
   };cropBox.appendChild(button);
  });
 }
 addWestBengalCropCatalog();
 
 function getRegionalCropName(key){return kbRegionalCropName[key]||key;}
+function restoreRegionalCropList(state){
+ if(!state)return;
+ const categoryBox=document.getElementById(state.selectId+'Categories');
+ const cropBox=document.getElementById(state.selectId+'Items');
+ const picker=categoryBox&&categoryBox.closest('.kb-crop-picker');
+ const content=document.getElementById(state.contentId);
+ if(content){content.style.display='none';content.innerHTML='';}
+ if(picker)picker.style.display='';
+ if(categoryBox)categoryBox.hidden=true;
+ if(cropBox)cropBox.hidden=false;
+ window.kbCropDetailState=null;
+}
+function closeRegionalCropDetail(selectId){
+ const state=window.kbCropDetailState;
+ if(state&&state.selectId===selectId&&history.state&&history.state.kbCropDetail){history.back();return;}
+ restoreRegionalCropList(state);
+}
+window.addEventListener('popstate',event=>{
+ if(window.kbCropDetailState)restoreRegionalCropList(window.kbCropDetailState);
+});
 function regionalCropSelectedBanner(selectId,itemId){
- const name=getRegionalCropName(itemId),catIndex=kbRegionalCropCategory[itemId]??0;
- return `<div class="kb-selected-crop">নির্বাচিত ফসল: ${name}<button type="button" class="kb-picker-back" style="display:inline-flex;width:auto;margin:8px 0 0;padding:8px 10px" onclick="showRegionalCropList('${selectId}',${catIndex})">← ফসল বদলান</button></div>`;
+ const name=getRegionalCropName(itemId);
+ return `<div class="kb-selected-crop">🌾 ${name}<button type="button" class="kb-picker-back" style="display:inline-flex;width:auto;margin:8px 0 0;padding:8px 10px" onclick="closeRegionalCropDetail('${selectId}')">← ফসলের তালিকায় ফিরুন</button></div>`;
 }
 
 function openKrishiModule(id){
