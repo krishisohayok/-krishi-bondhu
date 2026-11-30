@@ -268,19 +268,19 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 .kb-crop-button{font-weight:500;background:#fff}
 .kb-selected-crop{background:#edf7eb;border:1px solid #cfe3cc;padding:11px 13px;border-radius:10px;margin:12px 0;font-weight:600;color:#176338}
 
-/* Crop details open as a separate front screen; the picker is hidden until Back. */
-#cultivationGuideContent,#diseaseGuideContent,#fertilizerGuideContent{scroll-margin-top:16px}
-.kb-selected-crop{position:sticky;top:0;z-index:5;background:var(--card-bg,#fff);padding:12px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-
-#kbCropDetailOverlay{position:fixed;inset:0;z-index:99999;background:var(--bg,#f4f7fb);overflow-y:auto;padding:16px;box-sizing:border-box}
-#kbCropDetailOverlay[hidden],.kb-crop-picker[hidden]{display:none!important}
-#kbCropDetailOverlay .kb-picker-back{position:sticky;top:0;z-index:10;display:block;width:auto;margin:0 0 14px;padding:10px 14px}
-#kbCropDetailOverlay .kb-selected-crop{position:static}
+/* Crop guide is a full-screen view; the crop list stays underneath and is restored on Back. */
+#kbCropDetailScreen{position:fixed;inset:0;z-index:2147483000;background:#f4f8f2;color:#203629;overflow:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,12px) 14px env(safe-area-inset-bottom,16px);display:block;box-sizing:border-box}
+#kbCropDetailScreen[hidden]{display:none!important}
+#kbCropDetailBody{max-width:900px;margin:0 auto;padding-bottom:24px}
+#kbCropDetailScreen .kb-crop-detail-top{position:sticky;top:0;z-index:5;background:#f4f8f2;padding:8px 0 10px}
+#kbCropDetailScreen .kb-picker-back{width:auto;min-height:44px}
+#kbCropDetailScreen .kb-selected-crop{margin-top:0}
+body.kb-crop-detail-open{overflow:hidden}
 </style>
 <section id="cultivationModule" class="kb-module" aria-label="চাষাবাদ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
  <h2>🌾 পশ্চিমবঙ্গের চাষাবাদ নির্দেশিকা</h2>
- <div class="kb-info"><h3>পশ্চিমবঙ্গ, ভারত 🇮🇳</h3><p>মৌসুম ও ফসলের উপযোগিতা জেলা, জমির ধরন, জাত এবং স্থানীয় কৃষি দপ্তরের পরামর্শ অনুযায়ী কিছুটা বদলাতে পারে। তালিকাটি মৌসুমভিত্তিক সম্ভাব্য ফসলের নির্দেশিকা।</p><p>এই বিভাগ পশ্চিমবঙ্গের কৃষকদের জন্য তৈরি। ধান, আলু, সরিষা, পাট, শসা, করলা ও টমেটোর মতো এ অঞ্চলে চাষ হওয়া ফসলের সাধারণ তথ্য দেওয়া হয়েছে।</p></div>
+ <div class="kb-info"><h3>পশ্চিমবঙ্গ, ভারত 🇮🇳</h3><p>এই বিভাগ পশ্চিমবঙ্গের কৃষকদের জন্য তৈরি। ধান, আলু, সরিষা, পাট, শসা, করলা ও টমেটোর মতো এ অঞ্চলে চাষ হওয়া ফসলের সাধারণ তথ্য দেওয়া হয়েছে।</p></div>
  <p>ফসল নির্বাচন করুন। এই নির্দেশিকা পশ্চিমবঙ্গ, ভারতের চাষের ধাপ ও পরিচর্যার সাধারণ তথ্য। জমি, জাত ও মৌসুম অনুযায়ী স্থানীয় কৃষি বিশেষজ্ঞের পরামর্শ নিন।</p>
  <div class="kb-crop-picker" data-picker="cultivationCrop">
   <h3 class="kb-picker-heading">🌿 প্রথমে ফসলের বিভাগ বেছে নিন</h3>
@@ -288,7 +288,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="cultivationCropItems" hidden></div>
  </div>
  <select id="cultivationCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="cultivationGuideContent" style="display:none"></div>
+ <div id="cultivationGuideContent"></div>
 </section>
 <section id="diseaseModule" class="kb-module" aria-label="রোগবালাই">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -301,7 +301,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="diseaseCropItems" hidden></div>
  </div>
  <select id="diseaseCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="diseaseGuideContent" style="display:none"></div>
+ <div id="diseaseGuideContent"></div>
 </section>
 <section id="fertilizerModule" class="kb-module" aria-label="সার ও বীজ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -314,7 +314,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   <div class="kb-crop-list" id="fertilizerCropItems" hidden></div>
  </div>
  <select id="fertilizerCrop" class="kb-hidden-select" aria-hidden="true" tabindex="-1"></select>
- <div id="fertilizerGuideContent" style="display:none"></div>
+ <div id="fertilizerGuideContent"></div>
 </section>
 
   <h2 id="noticeHeading">📢 গুরুত্বপূর্ণ ঘোষণা</h2>
@@ -696,31 +696,17 @@ const kbFertilizerData={
  bittergourd:{seed:'বিশ্বস্ত উৎসের করলা বীজ নিন; স্থানীয়ভাবে উপযোগী জাত বেছে নিন। বীজ শোধন করলে প্যাকেট/বিশেষজ্ঞের নির্দেশ অনুসরণ করুন।',fert:'পচা জৈব সার মাটির সঙ্গে মিশিয়ে দিন। N-P-K ও মাইক্রোনিউট্রিয়েন্ট মাটির পরীক্ষা ও কৃষি দপ্তরের সুপারিশ অনুযায়ী প্রয়োগ করুন।',care:'মাচা, সঠিক দূরত্ব ও সুষম সার গাছের স্বাস্থ্য ভালো রাখতে সাহায্য করে। নির্দিষ্ট মাত্রা জমির মাটি ও জাতভেদে বদলায়।'},
  tomato:{seed:'রোগমুক্ত চারা ও উপযুক্ত জাত নির্বাচন করুন। বীজ/চারা নির্ভরযোগ্য উৎস থেকে সংগ্রহ করুন।',fert:'মাটির পরীক্ষার ভিত্তিতে সুষম সার দিন। ক্যালসিয়ামসহ পুষ্টির ঘাটতি নিশ্চিত না করে আলাদা সার প্রয়োগ করবেন না।',care:'নিয়মিত সেচ, ভালো নিষ্কাশন ও মাটির আর্দ্রতার ওঠানামা কমানো ফলের গুণমান রক্ষায় সহায়ক।'}
 };
-// পশ্চিমবঙ্গের মৌসুমভিত্তিক ফসল তালিকা: রবি, গ্রীষ্মকালীন ও খরিফ।
+// West Bengal crop catalogue: used in cultivation, pest/disease and seed/fertilizer selectors.
 const kbRegionalCropGroups = [
- {label:'❄️ শীতকালীন (রবি) — দানাশস্য',crops:['বোরো ধান','গম','ভুট্টা (রবি ভুট্টা)','যব (বার্লি)']},
- {label:'❄️ শীতকালীন (রবি) — ডালশস্য',crops:['মসুর ডাল','ছোলা','খেসারি ডাল','মটর ডাল','রাজমা']},
- {label:'❄️ শীতকালীন (রবি) — তৈলবীজ',crops:['সরিষা (রাই ও তোড়ি)','সূর্যমুখী','তিসি','কুসুম ফুল (Safflower)']},
- {label:'❄️ শীতকালীন (রবি) — সবজি (কপি ও ফল জাতীয়)',crops:['ফুলকপি','বাঁধাকপি','ব্রকলি','ওলকপি','টমেটো','বেগুন','মটরশুঁটি','শিম','ফ্রেঞ্চ বিনস','ক্যাপসিকাম','কাঁচা লঙ্কা','লাউ','মিষ্টি কুমড়ো','স্কোয়াশ']},
- {label:'❄️ শীতকালীন (রবি) — কন্দ ও মূল জাতীয় সবজি',crops:['আলু','গাজর','মুলা','বিট','শালগম','মিষ্টি আলু (রাঙা আলু)']},
- {label:'❄️ শীতকালীন (রবি) — শাক জাতীয় ফসল',crops:['পালং শাক','লাল শাক','সরষে শাক','মটর শাক','ছোলা শাক','বথুয়া শাক','চুকাই শাক','লেটুস পাতা','পেঁয়াজকলি']},
- {label:'❄️ শীতকালীন (রবি) — মশলা জাতীয় ফসল',crops:['পেঁয়াজ','রসুন','ধনে','মেথি','কালোজিরা','মৌরি','জিরা','জোয়ান']},
- {label:'❄️ শীতকালীন (রবি) — অর্থকরী, ফুল ও অন্যান্য',crops:['আখ','তামাক','গাঁদা ফুল','চন্দ্রমল্লিকা','গোলাপ','গ্ল্যাডিওলাস','স্ট্রবেরি','অশ্বগন্ধা','কালমেঘ']},
-
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — দানাশস্য ও ডালশস্য',crops:['আউশ ধান','গ্রীষ্মকালীন ভুট্টা','মুগ ডাল (সোনামুগ ও অন্যান্য)','বিউলির ডাল (মাসকলাই)','অড়হর ডাল (গ্রীষ্মের শেষে/বর্ষার শুরুতে)']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — তৈলবীজ',crops:['তিল (গ্রীষ্মকালীন)','চীনাবাদাম','সূর্যমুখী (জাইদ মৌসুম)']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — সবজি (ফল ও লতানো)',crops:['পটল','ঝিঙে','চিচিঙ্গা','করলা ও উচ্ছে','চালকুমড়ো','মিষ্টি কুমড়ো','লাউ (গ্রীষ্মকালীন জাত)','শসা','কাঁকরোল','ঢ্যাঁড়শ (ভেন্ডি)','বরবটি','বেগুন (গ্রীষ্মকালীন জাত)','কাঁচা লঙ্কা','সজনে ডাঁটা']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — কন্দ ও মূল জাতীয়',crops:['ওল','কচু (মুখী কচু)','কচু (মান কচু)','কচু (পানি কচু)','আদা (রোপণের সময়)','হলুদ (রোপণের সময়)']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — শাক জাতীয়',crops:['ডাঁটা শাক (কাটোয়া ডাঁটা ও সাধারণ ডাঁটা)','কলমি শাক','পুঁই শাক','লাল শাক (গ্রীষ্মকালীন জাত)','নটে শাক','পাট শাক','হেলেঞ্চা শাক','গিমা শাক']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — গ্রীষ্মকালীন ফল',crops:['তরমুজ','ফুটি (বাঙ্গি)','খরমুজ (মাস্কমেলন)','পেঁপে']},
- {label:'☀️ গ্রীষ্মকালীন (প্রাক-খরিফ / জাইদ) — তন্তু ও অর্থকরী',crops:['পাট (প্রধান গ্রীষ্মকালীন অর্থকরী)','মেস্তা (কেনাফ)','আখ (বসন্তকালীন রোপণ)']},
-
- {label:'🌧️ বর্ষাকালীন (খরিফ) — দানাশস্য ও ডালশস্য',crops:['আমন ধান','খরিফ ভুট্টা','জোয়ার','বাজরা','অড়হর ডাল','বিউলির ডাল (মাসকলাই)','কুলথি ডাল']},
- {label:'🌧️ বর্ষাকালীন (খরিফ) — তৈলবীজ',crops:['চীনাবাদাম (খরিফ)','তিল (বর্ষাকালীন জাত)','সয়াবিন','রেড়ি বা ভেরেন্ডা (Castor)']},
- {label:'🌧️ বর্ষাকালীন (খরিফ) — সবজি (ফল ও লতানো)',crops:['ঝিঙে','চিচিঙ্গা','করলা ও উচ্ছে','চালকুমড়ো','মিষ্টি কুমড়ো','লাউ (বর্ষাকালীন জাত)','শসা','কাঁকরোল','কুন্দ্রি (তোরই/তেলাকুচা জাতীয়)','পটল (উঁচু জমিতে বা মাচায়)','ঢ্যাঁড়শ (ভেন্ডি)','বরবটি','শিম (আগাম বর্ষাকালীন জাত)','বেগুন (বর্ষাকালীন জাত)','কাঁচা লঙ্কা','আগাম ফুলকপি','আগাম বাঁধাকপি','আগাম টমেটো']},
- {label:'🌧️ বর্ষাকালীন (খরিফ) — কন্দ ও মূল জাতীয়',crops:['কচু (পানি কচু)','কচু (মুখী কচু)','কচু (লতি কচু)','কচু (মান কচু)','ওল','মেটে আলু বা চুপড়ি আলু (Yam)','শাঁকালু','মুলা (বর্ষাকালীন জাত)']},
- {label:'🌧️ বর্ষাকালীন (খরিফ) — শাক জাতীয়',crops:['কলমি শাক','পুঁই শাক','ডাঁটা শাক','নটে শাক','পাট শাক','হেলেঞ্চা শাক','গিমা শাক','শুষনি শাক']},
- {label:'🌧️ বর্ষাকালীন (খরিফ) — তন্তু, মশলা ও অর্থকরী',crops:['পাট (বর্ষার শুরুতে চাষ)','মেস্তা','আখ (বৃদ্ধির মূল সময়)','খরিফ পেঁয়াজ (বর্ষাকালীন পেঁয়াজ)','আদা (বৃদ্ধির মূল সময়)','হলুদ (বৃদ্ধির মূল সময়)','পান']}
+ {label:'শাক জাতীয় ফসল',crops:['পালং শাক','লাল শাক','পুঁই শাক','কলমি শাক','নটে শাক (সবুজ ও লাল)','পাট শাক','লাউ ও কুমড়ো শাক','সর্ষে শাক','মুলো শাক','মেথি শাক','ধনে পাতা','লেটুস','হেলেঞ্চা শাক']},
+ {label:'শীতকালীন সবজি',crops:['আলু (জ্যোতি, চন্দ্রমুখী, পোখরাজ)','ফুলকপি','বাঁধাকপি','টমেটো','গাজর','মুলো','বিট','ওলকপি','ব্রকোলি','ক্যাপসিকাম','মটরশুঁটি','শিম','পেঁয়াজকলি']},
+ {label:'গ্রীষ্ম ও বর্ষাকালীন সবজি',crops:['পটল','ঝিঙে','চিচিঙ্গা','করলা','উচ্ছে','ঢেঁড়স','লাউ','মিষ্টি কুমড়ো','চালকুমড়ো','শসা','কাঁকরোল','বরবটি','ডাটা (সজনে ও সবজি ডাটা)','মুখী কচু','মানকচু','গাঠি কচু','ওল']},
+ {label:'বারোমাসি সবজি',crops:['বেগুন (মুক্তকেশী, ভাঁটা বেগুন)','কাঁচা লঙ্কা','পেঁয়াজ','পেঁপে','কাঁচকলা']},
+ {label:'ধান ও অন্যান্য দানাশস্য',crops:['আমন ধান','আউশ ধান','বোরো ধান','গোবিন্দভোগ ধান','তুলাইপাঞ্জি ধান','কালো নুনিয়া ধান','বাঁশকাঠি ধান','রাঁধুনিপাগল ধান','গম','ভুট্টা','যব (বার্লি)','জোয়ার','বাজরা','রাগি (মারুয়া)']},
+ {label:'তন্তু ও অর্থকরী ফসল',crops:['তোষা পাট','সাদা পাট','মেস্তা','শণ','তুলা','আখ','তামাক','পান']},
+ {label:'ডালশস্য',crops:['মসুর','মুগ','মাষকলাই (বিউলির ডাল)','ছোলা','খেসারি','অড়হর','রাজমা']},
+ {label:'তৈলবীজ',crops:['রাই সরিষা','টোরি সরিষা','শ্বেত সরিষা','তিল','চিনাবাদাম','সূর্যমুখী','তিসি','সয়াবিন','কুসুম ফুল (Safflower)']},
+ {label:'মশলা জাতীয় ফসল',crops:['আদা','হলুদ','রসুন','শুকনো লঙ্কা','ধনে','কালোজিরে','মেথি','মৌরি']}
 ];
 const kbRegionalCropName={},kbRegionalCropGuide={},kbRegionalCropCategory={};
 function addWestBengalCropCatalog(){
@@ -738,7 +724,7 @@ function addWestBengalCropCatalog(){
    category.crops.forEach(name=>{
     const itemId=id+'_item_'+index++;
     let guideKey=special[name]||itemId;
-    if(id==='diseaseCrop' && /শসা|করলা|উচ্ছে|লাউ|কুমড়ো|কুমড়ো|পটল|ঝিঙে|চিচিঙ্গা|কাঁকরোল|কুন্দ্রি|স্কোয়াশ|স্কোয়াশ/.test(name)) guideKey='cucurbits';
+    if(id==='diseaseCrop' && ['শসা','করলা','উচ্ছে','লাউ','মিষ্টি কুমড়ো','চালকুমড়ো','পটল','ঝিঙে','চিচিঙ্গা','কাঁকরোল','লাউ ও কুমড়ো শাক'].includes(name)) guideKey='cucurbits';
     const option=document.createElement('option'); option.value=itemId; option.textContent=name; option.dataset.guide=guideKey; option.dataset.category=String(catIndex); select.appendChild(option);
     kbRegionalCropName[itemId]=name; kbRegionalCropGuide[itemId]=guideKey; kbRegionalCropCategory[itemId]=catIndex;
    });
@@ -767,70 +753,68 @@ function showRegionalCropList(selectId,catIndex){
    const select=document.getElementById(selectId);select.value=option.value;
    const contentId=selectId==='cultivationCrop'?'cultivationGuideContent':selectId==='diseaseCrop'?'diseaseGuideContent':'fertilizerGuideContent';
    const content=document.getElementById(contentId);
-   const picker=categoryBox.closest('.kb-crop-picker');
-   const overlay=ensureCropDetailOverlay();
-   if(picker)picker.hidden=true;
-   if(content){
-    content.style.display='block';content.innerHTML='';
-    content.dataset.originalParent=content.parentElement.id||'';
-    overlay.appendChild(content);
-   }
    if(selectId==='cultivationCrop')showCultivationGuide();else if(selectId==='diseaseCrop')showDiseaseGuide();else showFertilizerGuide();
-   window.kbCropDetailState={selectId,contentId,catIndex,optionValue:option.value,pickerId:picker?picker.id:'',moduleId:selectId==='cultivationCrop'?'cultivationModule':selectId==='diseaseCrop'?'diseaseModule':'fertilizerModule'};
-   overlay.hidden=false;
-   history.pushState({kbCropDetail:true},'',location.pathname+location.search+'#crop-detail');
-   overlay.scrollTop=0;
-  };cropBox.appendChild(button);
+   openCropDetailScreen({selectId,contentId,categoryIndex:catIndex,categoryHidden:categoryBox.hidden,cropHidden:cropBox.hidden,categoryBoxId:categoryBox.id,cropBoxId:cropBox.id});
+  };
+  cropBox.appendChild(button);
  });
 }
-addWestBengalCropCatalog();
-
-function getRegionalCropName(key){return kbRegionalCropName[key]||key;}
-function ensureCropDetailOverlay(){
- let overlay=document.getElementById('kbCropDetailOverlay');
- if(!overlay){
-  overlay=document.createElement('div');overlay.id='kbCropDetailOverlay';overlay.hidden=true;
-  overlay.innerHTML='<button type="button" class="kb-picker-back" id="kbCropDetailBack">← ফসলের তালিকায় ফিরুন</button><div id="kbCropDetailInner"></div>';
-  document.body.appendChild(overlay);
-  document.getElementById('kbCropDetailBack').onclick=()=>{if(window.kbCropDetailState&&history.state&&history.state.kbCropDetail)history.back();else restoreRegionalCropList(window.kbCropDetailState);};
- }
- return overlay;
+function ensureCropDetailScreen(){
+ let screen=document.getElementById('kbCropDetailScreen');
+ if(screen)return screen;
+ screen=document.createElement('section');screen.id='kbCropDetailScreen';screen.hidden=true;
+ screen.innerHTML='<div class="kb-crop-detail-top"><button type="button" id="kbCropDetailBack" class="kb-picker-back">← ফসলের তালিকায় ফিরুন</button></div><div id="kbCropDetailBody"></div>';
+ document.body.appendChild(screen);
+ document.getElementById('kbCropDetailBack').addEventListener('click',kbReturnToCropList);
+ return screen;
 }
-function restoreRegionalCropList(state){
- if(!state)return;
- const picker=document.querySelector('[data-picker="'+state.selectId+'"]');
- const content=document.getElementById(state.contentId);
- const overlay=document.getElementById('kbCropDetailOverlay');
- if(content){
-  content.style.display='none';content.innerHTML='';
-  const originalParent=document.getElementById(state.moduleId);
-  if(originalParent)originalParent.appendChild(content);
+function openCropDetailScreen(state){
+ const screen=ensureCropDetailScreen(),body=document.getElementById('kbCropDetailBody'),content=document.getElementById(state.contentId),picker=document.querySelector('[data-picker="'+state.selectId+'"]');
+ if(!content||!picker)return;
+ if(window.kbCropDetailState)restoreCropDetailScreen();
+ state.picker=picker;state.content=content;state.placeholder=document.createComment('crop-detail-content-position');
+ content.parentNode.insertBefore(state.placeholder,content);
+ picker.hidden=true;
+ content.style.display='block';
+ body.appendChild(content);
+ screen.hidden=false;
+ document.body.classList.add('kb-crop-detail-open');
+ window.kbCropDetailState=state;
+ // Add one same-URL history entry so Android/browser Back returns to the crop list, not out of the app.
+ history.pushState({kbCropDetail:true,cropDetailId:state.selectId},'',location.href);
+ screen.scrollTop=0;
+}
+function restoreCropDetailScreen(){
+ const state=window.kbCropDetailState;if(!state)return;
+ const screen=document.getElementById('kbCropDetailScreen'),content=state.content||document.getElementById(state.contentId);
+ if(content&&state.placeholder&&state.placeholder.parentNode){
+  state.placeholder.parentNode.insertBefore(content,state.placeholder);
+  state.placeholder.remove();
  }
- if(overlay)overlay.hidden=true;
+ if(content){content.style.display='';content.innerHTML='';}
+ const categoryBox=document.getElementById(state.categoryBoxId),cropBox=document.getElementById(state.cropBoxId),picker=state.picker;
  if(picker)picker.hidden=false;
+ if(categoryBox)categoryBox.hidden=true;
+ if(cropBox)cropBox.hidden=false;
+ if(screen)screen.hidden=true;
+ document.body.classList.remove('kb-crop-detail-open');
  window.kbCropDetailState=null;
 }
-window.addEventListener('popstate',event=>{
- if(window.kbCropDetailState)restoreRegionalCropList(window.kbCropDetailState);
-});
-function closeRegionalCropDetail(selectId){
- const state=window.kbCropDetailState;
- if(state&&state.selectId===selectId&&history.state&&history.state.kbCropDetail){history.back();return;}
- restoreRegionalCropList(state);
+function kbReturnToCropList(){
+ if(window.kbCropDetailState&&history.state&&history.state.kbCropDetail){history.back();}
+ else restoreCropDetailScreen();
 }
+window.addEventListener('popstate',function(){if(window.kbCropDetailState)restoreCropDetailScreen();});
+function getRegionalCropName(key){return kbRegionalCropName[key]||key;}
 function regionalCropSelectedBanner(selectId,itemId){
  const name=getRegionalCropName(itemId);
- return `<div class="kb-selected-crop">🌾 ${name}</div>`;
+ return `<div class="kb-selected-crop">🌾 নির্বাচিত ফসল: ${name}<button type="button" class="kb-picker-back" style="display:inline-flex;width:auto;margin:8px 0 0;padding:8px 10px" onclick="kbReturnToCropList()">← ফসলের তালিকায় ফিরুন</button></div>`;
 }
 
 function openKrishiModule(id){
  document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');
  const panel=document.getElementById(id); if(!panel)return;
  panel.style.display='block';
- const pickerId=id==='cultivationModule'?'cultivationCrop':id==='diseaseModule'?'diseaseCrop':'fertilizerCrop';
- const categoryBox=document.getElementById(pickerId+'Categories');
- const cropBox=document.getElementById(pickerId+'Items');
- if(categoryBox&&cropBox){categoryBox.hidden=false;cropBox.hidden=true;cropBox.innerHTML='';}
  if(id==='cultivationModule')document.getElementById('cultivationGuideContent').innerHTML='';
  if(id==='diseaseModule')document.getElementById('diseaseGuideContent').innerHTML='';
  if(id==='fertilizerModule')document.getElementById('fertilizerGuideContent').innerHTML='';
