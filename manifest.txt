@@ -1,0 +1,30 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "কৃষি বন্ধু",
+  "orientation": "any",
+  "scope": "/-krishi-bondhu/",
+  "short_name": "কৃষি বন্ধু",
+  "start_url": "/-krishi-bondhu/",
+  "theme_color": "#126b38",
+  "id": "/-krishi-bondhu/",
+  "description": "পশ্চিমবঙ্গের কৃষকদের জন্য আবহাওয়া, ফসল, সার, বীজ ও কৃষি সংক্রান্ত তথ্যের ডিজিটাল সহায়ক।",
+  "lang": "bn",
+  "categories": [
+    "business",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
