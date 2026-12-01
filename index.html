@@ -176,6 +176,7 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 </select>
       
       <button id="weatherButton" onclick="loadWeather()">আবহাওয়া দেখুন</button>
+      <button id="locationButton" type="button" onclick="detectMyDistrict(true)">📍 আমার জেলা</button>
     </div>
 
     <p id="weatherStatus">আবহাওয়ার তথ্য আনা হচ্ছে...</p>
@@ -416,6 +417,8 @@ const weatherText = {
     heading: "🌦️ আজকের আবহাওয়া",
     intro: "আপনার জেলার বর্তমান আবহাওয়া ও আগামী ৩ দিনের পূর্বাভাস",
     button: "আবহাওয়া দেখুন",
+    locationButton: "📍 আমার জেলা",
+    locating: "আপনার জেলা শনাক্ত করা হচ্ছে...",
     forecast: "আগামী ৩ দিনের পূর্বাভাস",
     loading: "আবহাওয়ার তথ্য আনা হচ্ছে...",
     success: "আবহাওয়ার তথ্য আপডেট হয়েছে।",
@@ -429,6 +432,8 @@ const weatherText = {
     heading: "🌦️ आज का मौसम",
     intro: "आपके जिले का वर्तमान मौसम और अगले 3 दिनों का पूर्वानुमान",
     button: "मौसम देखें",
+    locationButton: "📍 मेरा जिला",
+    locating: "आपका जिला पता लगाया जा रहा है...",
     forecast: "अगले 3 दिनों का पूर्वानुमान",
     loading: "मौसम की जानकारी लाई जा रही है...",
     success: "मौसम की जानकारी अपडेट हो गई है।",
@@ -442,6 +447,8 @@ const weatherText = {
     heading: "🌦️ Today's Weather",
     intro: "Current weather and 3-day forecast for your district",
     button: "Check Weather",
+    locationButton: "📍 My District",
+    locating: "Detecting your district...",
     forecast: "Next 3 Days Forecast",
     loading: "Loading weather information...",
     success: "Weather information updated successfully.",
@@ -488,6 +495,7 @@ function updateWeatherLanguage() {
     weatherHeading: t.heading,
     weatherIntro: t.intro,
     weatherButton: t.button,
+    locationButton: t.locationButton,
     forecastHeading: t.forecast
   };
 
@@ -604,7 +612,7 @@ if (humidity >= 85) {
 }
   
   
-async function loadWeather() {
+async function loadWeather(locationCoords) {
   const district = document.getElementById("district");
   const status = document.getElementById("weatherStatus");
   const lang = document.getElementById("language").value || document.documentElement.lang || "bn";
@@ -615,7 +623,7 @@ async function loadWeather() {
   status.textContent = t.loading;
 
   try {
-    const [lat, lon] = district.value.split(",").map(Number);
+    const [lat, lon] = locationCoords || district.value.split(",").map(Number);
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&forecast_days=3&timezone=auto`;
     status.textContent = t.loading;
@@ -681,7 +689,72 @@ async function loadWeather() {
 }
 
 updateWeatherLanguage();
-loadWeather();
+
+// Auto-detect the user's district on first use; manual district selection is remembered.
+const KB_WEATHER_DISTRICT_KEY = "krishiBondhuWeatherDistrict";
+const KB_WEATHER_MODE_KEY = "krishiBondhuWeatherMode";
+function kbNearestDistrict(lat, lon) {
+  const select = document.getElementById("district");
+  let best = null, bestDistance = Infinity;
+  Array.from(select.options).forEach(option => {
+    const [dLat, dLon] = option.value.split(",").map(Number);
+    const toRad = n => n * Math.PI / 180;
+    const a = Math.sin(toRad(dLat-lat)/2)**2 + Math.cos(toRad(lat))*Math.cos(toRad(dLat))*Math.sin(toRad(dLon-lon)/2)**2;
+    const distance = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    if (distance < bestDistance) { bestDistance = distance; best = option; }
+  });
+  return best;
+}
+function kbSetDistrict(option, mode) {
+  const select = document.getElementById("district");
+  if (!option || !select) return;
+  select.value = option.value;
+  try {
+    localStorage.setItem(KB_WEATHER_DISTRICT_KEY, option.value);
+    localStorage.setItem(KB_WEATHER_MODE_KEY, mode);
+  } catch(e) {}
+}
+function detectMyDistrict(showStatus) {
+  const select = document.getElementById("district");
+  const status = document.getElementById("weatherStatus");
+  const lang = document.getElementById("language").value || document.documentElement.lang || "bn";
+  const t = weatherText[lang] || weatherText.bn;
+  if (!navigator.geolocation) {
+    if (showStatus && status) status.textContent = t.error;
+    loadWeather(); return;
+  }
+  if (showStatus && status) status.textContent = t.locating;
+  navigator.geolocation.getCurrentPosition(position => {
+    const lat = position.coords.latitude, lon = position.coords.longitude;
+    const option = kbNearestDistrict(lat, lon);
+    kbSetDistrict(option, "auto");
+    loadWeather([lat, lon]);
+  }, () => {
+    if (showStatus && status) status.textContent = t.error + " (জেলা নিজে নির্বাচন করুন)";
+    loadWeather();
+  }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+}
+function initializeWeatherDistrict() {
+  const select = document.getElementById("district");
+  let saved = null, mode = null;
+  try {
+    saved = localStorage.getItem(KB_WEATHER_DISTRICT_KEY);
+    mode = localStorage.getItem(KB_WEATHER_MODE_KEY);
+  } catch(e) {}
+  if (saved && Array.from(select.options).some(o => o.value === saved)) {
+    select.value = saved;
+    if (mode === "manual") { loadWeather(); return; }
+    // Previously location-based: refresh location silently on next visit.
+    detectMyDistrict(false); return;
+  }
+  // First visit: request location; if denied, keep the existing default district.
+  detectMyDistrict(false);
+}
+document.getElementById("district").addEventListener("change", function() {
+  kbSetDistrict(this.options[this.selectedIndex], "manual");
+  loadWeather();
+});
+initializeWeatherDistrict();
       
 
 // Krishi Bondhu: self-contained Bengali crop modules (no external page required).
