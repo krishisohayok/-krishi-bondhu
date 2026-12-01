@@ -789,7 +789,21 @@ function openCropCategoryScreen(selectId,catIndex){
  const state={selectId,catIndex,picker,placeholder:document.createComment('crop-category-position'),scrollY:window.scrollY};
  picker.parentNode.insertBefore(state.placeholder,picker);
  body.appendChild(picker);
+ // Keep this screen as a direct child of body and force a true viewport overlay.
+ // This avoids parent stacking/transform rules making the crop list appear inline.
+ if(screen.parentNode!==document.body)document.body.appendChild(screen);
  screen.hidden=false;
+ screen.removeAttribute('hidden');
+ screen.style.setProperty('position','fixed','important');
+ screen.style.setProperty('inset','0','important');
+ screen.style.setProperty('width','100%','important');
+ screen.style.setProperty('height','100%','important');
+ screen.style.setProperty('z-index','2147483647','important');
+ screen.style.setProperty('display','block','important');
+ screen.style.setProperty('overflow-y','auto','important');
+ screen.style.setProperty('background','#f4f8f2','important');
+ screen.style.setProperty('box-sizing','border-box','important');
+ document.body.appendChild(screen);
  document.body.classList.add('kb-crop-detail-open');
  window.kbCropCategoryState=state;
  history.pushState({kbCropCategory:true,selectId},'',location.href);
@@ -808,7 +822,7 @@ function restoreCropCategoryScreen(){
   if(categoryBox)categoryBox.hidden=false;
   if(cropBox){cropBox.hidden=true;cropBox.innerHTML='';}
  }
- if(screen)screen.hidden=true;
+ if(screen){screen.hidden=true;screen.setAttribute('hidden','');screen.style.removeProperty('position');screen.style.removeProperty('inset');screen.style.removeProperty('width');screen.style.removeProperty('height');screen.style.removeProperty('z-index');screen.style.removeProperty('display');screen.style.removeProperty('overflow-y');screen.style.removeProperty('background');screen.style.removeProperty('box-sizing');}
  window.kbCropCategoryState=null;
  document.body.classList.toggle('kb-crop-detail-open',Boolean(window.kbCropDetailState||window.kbCropCategoryState||window.kbModuleState));
  window.scrollTo(0,state.scrollY||0);
