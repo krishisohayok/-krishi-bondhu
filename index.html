@@ -282,6 +282,14 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
 #kbCropCategoryScreen .kb-crop-detail-top{position:sticky;top:0;z-index:5;background:#f4f8f2;padding:8px 0 10px}
 #kbCropCategoryScreen .kb-picker-back{width:auto;min-height:44px}
 body.kb-crop-detail-open{overflow:hidden}
+#kbModuleScreen{position:fixed;inset:0;z-index:2147482998;background:#f4f8f2;color:#203629;overflow:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,12px) 14px env(safe-area-inset-bottom,16px);display:block;box-sizing:border-box}
+#kbModuleScreen[hidden]{display:none!important}
+#kbModuleScreen .kb-module{display:block!important;max-width:900px;margin:0 auto;box-sizing:border-box}
+#kbModuleScreen .kb-module>.kb-back{display:none!important}
+#kbModuleScreen .kb-module-screen-top{position:sticky;top:0;z-index:8;background:#f4f8f2;padding:8px 0 10px;max-width:900px;margin:0 auto}
+#kbModuleScreen .kb-module-screen-top .kb-back{width:auto;min-height:44px}
+#kbModuleScreen .kb-module-screen-body{max-width:900px;margin:0 auto;padding-bottom:24px}
+
 </style>
 <section id="cultivationModule" class="kb-module" aria-label="চাষাবাদ">
  <button class="kb-back" onclick="closeKrishiModule()">← কৃষি পরিষেবায় ফিরুন</button>
@@ -801,8 +809,8 @@ function restoreCropCategoryScreen(){
   if(cropBox){cropBox.hidden=true;cropBox.innerHTML='';}
  }
  if(screen)screen.hidden=true;
- document.body.classList.remove('kb-crop-detail-open');
  window.kbCropCategoryState=null;
+ document.body.classList.toggle('kb-crop-detail-open',Boolean(window.kbCropDetailState||window.kbCropCategoryState||window.kbModuleState));
  window.scrollTo(0,state.scrollY||0);
 }
 function kbReturnToCategoryList(){
@@ -847,8 +855,8 @@ function restoreCropDetailScreen(){
  if(categoryBox)categoryBox.hidden=true;
  if(cropBox)cropBox.hidden=false;
  if(screen)screen.hidden=true;
- document.body.classList.remove('kb-crop-detail-open');
  window.kbCropDetailState=null;
+ document.body.classList.toggle('kb-crop-detail-open',Boolean(window.kbCropDetailState||window.kbCropCategoryState||window.kbModuleState));
 }
 function kbReturnToCropList(){
  if(window.kbCropDetailState&&history.state&&history.state.kbCropDetail){history.back();}
@@ -857,6 +865,7 @@ function kbReturnToCropList(){
 window.addEventListener('popstate',function(){
  if(window.kbCropDetailState){restoreCropDetailScreen();return;}
  if(window.kbCropCategoryState){restoreCropCategoryScreen();return;}
+ if(window.kbModuleState){restoreKrishiModuleScreen();return;}
 });
 function getRegionalCropName(key){return kbRegionalCropName[key]||key;}
 function regionalCropSelectedBanner(selectId,itemId){
@@ -864,16 +873,43 @@ function regionalCropSelectedBanner(selectId,itemId){
  return `<div class="kb-selected-crop">🌾 নির্বাচিত ফসল: ${name}<button type="button" class="kb-picker-back" style="display:inline-flex;width:auto;margin:8px 0 0;padding:8px 10px" onclick="kbReturnToCropList()">← ফসলের তালিকায় ফিরুন</button></div>`;
 }
 
+function ensureKrishiModuleScreen(){
+ let screen=document.getElementById('kbModuleScreen');if(screen)return screen;
+ screen=document.createElement('section');screen.id='kbModuleScreen';screen.hidden=true;
+ screen.innerHTML='<div class="kb-module-screen-top"><button type="button" id="kbModuleScreenBack" class="kb-back">← কৃষি পরিষেবায় ফিরুন</button></div><div class="kb-module-screen-body" id="kbModuleScreenBody"></div>';
+ document.body.appendChild(screen);
+ document.getElementById('kbModuleScreenBack').addEventListener('click',closeKrishiModule);
+ return screen;
+}
 function openKrishiModule(id){
+ const panel=document.getElementById(id);if(!panel)return;
+ if(window.kbModuleState)restoreKrishiModuleScreen();
+ const screen=ensureKrishiModuleScreen(),body=document.getElementById('kbModuleScreenBody');
+ const state={id,panel,placeholder:document.createComment('krishi-module-position'),scrollY:window.scrollY,originalDisplay:panel.style.display};
+ panel.parentNode.insertBefore(state.placeholder,panel);
  document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');
- const panel=document.getElementById(id); if(!panel)return;
- panel.style.display='block';
+ body.appendChild(panel);panel.style.display='block';
  if(id==='cultivationModule')document.getElementById('cultivationGuideContent').innerHTML='';
  if(id==='diseaseModule')document.getElementById('diseaseGuideContent').innerHTML='';
  if(id==='fertilizerModule')document.getElementById('fertilizerGuideContent').innerHTML='';
- panel.scrollIntoView({behavior:'smooth',block:'start'});
+ screen.hidden=false;document.body.classList.add('kb-crop-detail-open');window.kbModuleState=state;
+ history.pushState({kbModule:true,moduleId:id},'',location.href);
+ screen.scrollTop=0;
 }
-function closeKrishiModule(){document.querySelectorAll('.kb-module').forEach(el=>el.style.display='none');document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'});}
+function restoreKrishiModuleScreen(){
+ const state=window.kbModuleState;if(!state)return;
+ const screen=document.getElementById('kbModuleScreen'),panel=state.panel;
+ if(panel&&state.placeholder&&state.placeholder.parentNode){state.placeholder.parentNode.insertBefore(panel,state.placeholder);state.placeholder.remove();}
+ if(panel)panel.style.display=state.originalDisplay||'none';
+ if(screen)screen.hidden=true;
+ window.kbModuleState=null;
+ document.body.classList.toggle('kb-crop-detail-open',Boolean(window.kbCropDetailState||window.kbCropCategoryState||window.kbModuleState));
+ window.scrollTo(0,state.scrollY||0);
+}
+function closeKrishiModule(){
+ if(window.kbModuleState&&history.state&&history.state.kbModule){history.back();}
+ else restoreKrishiModuleScreen();
+}
 function showCultivationGuide(){const select=document.getElementById('cultivationCrop');const itemId=select.value;const key=kbRegionalCropGuide[itemId]||itemId;const name=getRegionalCropName(itemId);const d=kbCultivationData[key]||{title:name+' চাষের সাধারণ নির্দেশিকা',season:'ফসল ও জাত অনুযায়ী মৌসুম বদলায়; পশ্চিমবঙ্গের স্থানীয় কৃষি দপ্তরের সুপারিশ দেখে বপনের সময় ঠিক করুন।',steps:['পশ্চিমবঙ্গের ওই অঞ্চলে উপযোগী ও অনুমোদিত জাত/বীজ বিশ্বস্ত উৎস থেকে নির্বাচন করুন।','মাটি পরীক্ষা করে জমি ও জলনিকাশ প্রস্তুত করুন; জলাবদ্ধতা এড়ান।','বীজের প্যাকেট ও স্থানীয় কৃষি নির্দেশ অনুযায়ী বপন/চারা রোপণ ও দূরত্ব ঠিক করুন।','মৌসুম অনুযায়ী আগাছা নিয়ন্ত্রণ, সেচ ও পরিচর্যা করুন।','ফসল নিয়মিত পর্যবেক্ষণ করুন এবং পরিপক্ব হলে সঠিক সময়ে সংগ্রহ করুন।'],care:'স্থানীয় মাটি, মৌসুম, জাত ও কৃষি-জলবায়ু অঞ্চল অনুযায়ী KVK/কৃষি আধিকারিকের পরামর্শ নিন।'};document.getElementById('cultivationGuideContent').innerHTML=regionalCropSelectedBanner('cultivationCrop',itemId)+`<div class="kb-info"><h3>${d.title}</h3><p><strong>মৌসুম:</strong> ${d.season}</p><ol>${d.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p><strong>বিশেষ যত্ন:</strong> ${d.care}</p></div><div class="kb-warning">এই তথ্য সাধারণ নির্দেশিকা। নির্দিষ্ট জাত, জমি ও মৌসুম অনুযায়ী স্থানীয় কৃষি আধিকারিক/KVK-এর পরামর্শ নিন।</div>`;}
 function showDiseaseGuide(){const select=document.getElementById('diseaseCrop');const itemId=select.value;const key=kbRegionalCropGuide[itemId]||itemId;const name=getRegionalCropName(itemId);const d=kbDiseaseData[key]||[['পাতা/কাণ্ড/ফল/গোড়ায় অস্বাভাবিক লক্ষণ',name+' ফসলে রোগ, পুষ্টির ঘাটতি, জল-চাপ বা পোকাজনিত ক্ষতি—বিভিন্ন কারণ থাকতে পারে। আক্রান্ত অংশের ছবি/নমুনা নিয়ে স্থানীয় কৃষি আধিকারিক বা KVK-তে রোগ শনাক্ত করুন।'],['পোকা বা ক্ষতির লক্ষণ', 'ক্ষতিগ্রস্ত পাতা/ফল সংগ্রহ করে নষ্ট করুন, জমি পরিষ্কার রাখুন এবং উপকারী পোকা রক্ষা করুন। রোগ/পোকা নিশ্চিত না করে কীটনাশক ব্যবহার করবেন না।'],['সমন্বিত প্রতিরোধ','রোগমুক্ত বীজ/চারা, ফসল পর্যায়ক্রম, উপযুক্ত দূরত্ব, জলনিকাশ ও নিয়মিত পর্যবেক্ষণ বজায় রাখুন।']];document.getElementById('diseaseGuideContent').innerHTML=regionalCropSelectedBanner('diseaseCrop',itemId)+d.map(x=>`<div class="kb-info"><h3>🔎 ${x[0]}</h3><p>${x[1]}</p></div>`).join('')+`<div class="kb-warning">কোনও কীটনাশক/ছত্রাকনাশক ব্যবহার করলে কেবল ফসলের জন্য অনুমোদিত পণ্য, লেবেলের নির্দেশ ও সুরক্ষা ব্যবস্থা অনুসরণ করুন। এখানে নির্দিষ্ট রাসায়নিক মাত্রা দেওয়া হয়নি।</div>`;}
 function showFertilizerGuide(){const select=document.getElementById('fertilizerCrop');const itemId=select.value;const key=kbRegionalCropGuide[itemId]||itemId;const name=getRegionalCropName(itemId);const d=kbFertilizerData[key]||{seed:name+'-এর জন্য পশ্চিমবঙ্গে উপযোগী, মানসম্মত ও সত্যিকারের বীজ/চারা বিশ্বস্ত বিক্রেতা থেকে নিন। জাত ও মৌসুম স্থানীয় সুপারিশ অনুযায়ী বেছে নিন।',fert:'মাটি পরীক্ষা ও ফসলভিত্তিক পশ্চিমবঙ্গ কৃষি দপ্তর/কৃষি বিজ্ঞান কেন্দ্রের সুপারিশ অনুযায়ী সার নির্ধারণ করুন। এখানে নির্দিষ্ট মাত্রা অনুমান করে দেওয়া হচ্ছে না।',care:'বীজের প্যাকেটের নির্দেশ, সঠিক বীজ শোধন (প্রযোজ্য হলে) এবং সুষম পুষ্টি ব্যবস্থাপনা অনুসরণ করুন। জৈব সার সম্পূর্ণ পচা অবস্থায় ব্যবহার করুন.'};document.getElementById('fertilizerGuideContent').innerHTML=regionalCropSelectedBanner('fertilizerCrop',itemId)+`<div class="kb-info"><h3>🌾 বীজ নির্বাচন</h3><p>${d.seed}</p></div><div class="kb-info"><h3>🧪 সার ব্যবস্থাপনা</h3><p>${d.fert}</p></div><div class="kb-info"><h3>💧 পরিচর্যা</h3><p>${d.care}</p></div><div class="kb-warning">সারের নির্দিষ্ট মাত্রা মাটির পরীক্ষা, জমির উর্বরতা, ফসলের জাত ও ফলন লক্ষ্যের উপর নির্ভর করে। প্যাকেটের নির্দেশ এবং স্থানীয় কৃষি দপ্তরের সুপারিশ অনুসরণ করুন।</div>`;}
