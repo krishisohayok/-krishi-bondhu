@@ -1,3 +1,4 @@
+
 {
   "background_color": "#ffffff",
   "dir": "ltr",
@@ -15,21 +16,14 @@
     "business",
     "education"
   ],
-"icons": [
-  {
-    "src": "https://krishisohayok.github.io/-krishi-bondhu/launchericon-192x192.png",
-    "sizes": "192x192",
-    "type": "image/png"
-  },
-  {
-    "src": "https://krishisohayok.github.io/-krishi-bondhu/launchericon-512x512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }
-]
+  "icons": [
+    {
+      "src": "https://krishisohayok.github.io/-krishi-bondhu/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "./launchericon-512x512.png",
+      "src": "https://krishisohayok.github.io/-krishi-bondhu/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
