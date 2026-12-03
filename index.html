@@ -925,6 +925,7 @@ function openCropCategoryScreen(selectId,catIndex){
   screen.innerHTML='<div class="kb-crop-detail-top"><button type="button" id="kbCropCategoryBack" class="kb-picker-back">← আগের পেজে ফিরুন</button></div><div id="kbCropCategoryBody"></div>';
   document.body.appendChild(screen);
   document.getElementById('kbCropCategoryBack').addEventListener('click',kbReturnToCategoryList);
+  if(typeof kbUpdateBackButtonLanguage==='function')kbUpdateBackButtonLanguage();
  }
  const body=document.getElementById('kbCropCategoryBody');
  const state={selectId,catIndex,picker,placeholder:document.createComment('crop-category-position'),scrollY:window.scrollY};
@@ -1034,6 +1035,7 @@ function ensureKrishiModuleScreen(){
  screen.innerHTML='<div class="kb-module-screen-top"><button type="button" id="kbModuleScreenBack" class="kb-back">← কৃষি পরিষেবায় ফিরুন</button></div><div class="kb-module-screen-body" id="kbModuleScreenBody"></div>';
  document.body.appendChild(screen);
  document.getElementById('kbModuleScreenBack').addEventListener('click',closeKrishiModule);
+ kbUpdateBackButtonLanguage();
  return screen;
 }
 function openKrishiModule(id){
@@ -1266,6 +1268,25 @@ detectMyDistrict=function(showStatus){
 const kbPreviousFinalChangeLanguage=changeLanguage;
 changeLanguage=function(){kbPreviousFinalChangeLanguage();kbUpdateAreaSearchLanguage();};
 kbUpdateAreaSearchLanguage();
+
+// Keep the two previously missed navigation labels in the selected language.
+function kbUpdateBackButtonLanguage(){
+ const lang=kbLang();
+ const labels={
+  bn:{services:'← কৃষি পরিষেবায় ফিরুন',previous:'← আগের পেজে ফিরুন'},
+  hi:{services:'← कृषि सेवाओं पर लौटें',previous:'← पिछले पेज पर लौटें'},
+  en:{services:'← Back to Agriculture Services',previous:'← Back to previous page'}
+ };
+ const t=labels[lang]||labels.bn;
+ document.querySelectorAll('.kb-module > .kb-back').forEach(b=>b.textContent=t.services);
+ const moduleBack=document.getElementById('kbModuleScreenBack');
+ if(moduleBack)moduleBack.textContent=t.services;
+ const categoryBack=document.getElementById('kbCropCategoryBack');
+ if(categoryBack)categoryBack.textContent=t.previous;
+}
+const kbChangeLanguageWithBackLabels=changeLanguage;
+changeLanguage=function(){kbChangeLanguageWithBackLabels();kbUpdateBackButtonLanguage();};
+kbUpdateBackButtonLanguage();
 
 </script>
 
