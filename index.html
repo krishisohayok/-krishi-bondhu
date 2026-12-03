@@ -118,22 +118,49 @@ footer{background:#126b38;color:white;text-align:center;padding:22px;font-size:1
   font-size: 15px;
 }
   
+
+
+/* Compact top-left hamburger menu and slide-in navigation drawer */
+.kb-header-row{display:flex;align-items:center;gap:13px}
+.kb-menu-button{flex:0 0 42px;width:42px;height:42px;border:1px solid #ffffff70;border-radius:10px;background:#ffffff18;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.kb-menu-drawer{position:fixed;z-index:10001;left:0;top:0;bottom:0;width:min( min(82vw,320px), 320px);background:#fff;color:#203629;box-shadow:4px 0 22px #0003;padding:18px 14px;display:flex;flex-direction:column;gap:5px;margin:0;overflow-y:auto}
+.kb-menu-drawer[hidden],.kb-menu-backdrop[hidden]{display:none!important}
+.kb-menu-heading{display:flex;align-items:center;justify-content:space-between;color:#126b38;font-weight:bold;font-size:19px;padding:8px 8px 16px;border-bottom:1px solid #e2eee0;margin-bottom:8px}
+.kb-menu-close{border:0;background:#edf6eb;color:#126b38;border-radius:8px;width:36px;height:36px;font-size:25px;cursor:pointer}
+.kb-menu-drawer>a{display:block;padding:13px 12px;border-radius:9px;color:#203629;text-decoration:none;font-size:15px}
+.kb-menu-drawer>a:active,.kb-menu-drawer>a:hover{background:#edf7eb;color:#126b38}
+.kb-menu-language{margin-top:12px;padding:12px;border-top:1px solid #e2eee0;display:flex;flex-direction:column;gap:8px}
+.kb-menu-language select{border:1px solid #cbdcc9;width:100%;background:#f8fbf7}
+.kb-menu-backdrop{position:fixed;inset:0;z-index:10000;background:#0007}
+body.kb-menu-open{overflow:hidden}
+
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">🌾 KRISHI BONDHU</div>
-  <div class="tagline" id="tagline">কৃষকের পাশে, প্রতিটি পদক্ষেপে</div>
-  <nav>
-    <a href="#home" id="nav1">হোম</a>
-    <a href="#services" id="nav2">কৃষি পরিষেবা</a>
-    <a href="#contact" id="nav3">যোগাযোগ</a>
-    <select id="language" onchange="changeLanguage()">
-      <option value="bn">বাংলা</option>
-      <option value="hi">हिन्दी</option>
-      <option value="en">English</option>
-    </select>
+  <div class="kb-header-row">
+    <button class="kb-menu-button" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainMenu" onclick="toggleKrishiMenu()">☰</button>
+    <div>
+      <div class="brand">🌾 KRISHI BONDHU</div>
+      <div class="tagline" id="tagline">কৃষকের পাশে, প্রতিটি পদক্ষেপে</div>
+    </div>
+  </div>
+  <div id="menuBackdrop" class="kb-menu-backdrop" onclick="closeKrishiMenu()" hidden></div>
+  <nav id="mainMenu" class="kb-menu-drawer" aria-label="প্রধান মেনু" hidden>
+    <div class="kb-menu-heading">🌾 কৃষি বন্ধু <button type="button" class="kb-menu-close" aria-label="মেনু বন্ধ করুন" onclick="closeKrishiMenu()">×</button></div>
+    <a href="#home" id="nav1" onclick="closeKrishiMenu()">🏠 হোম</a>
+    <a href="#weather" onclick="closeKrishiMenu()">🌦️ আবহাওয়া</a>
+    <a href="#services" id="nav2" onclick="closeKrishiMenu()">🌱 কৃষি পরিষেবা</a>
+    <a href="#contact" id="nav3" onclick="closeKrishiMenu()">✉️ যোগাযোগ</a>
+    <a href="https://krishisohayok.github.io/-krishi-bondhu/privacy-policy.html" target="_blank" rel="noopener noreferrer" onclick="closeKrishiMenu()">🔒 Privacy Policy</a>
+    <div class="kb-menu-language"><label for="language">ভাষা নির্বাচন</label>
+      <select id="language" onchange="changeLanguage()">
+        <option value="bn">বাংলা</option>
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+    </div>
   </nav>
 </header>
 
@@ -347,7 +374,31 @@ body.kb-crop-detail-open{overflow:hidden}
   <p>© 2026 Krishi Bondhu</p>
 </footer>
 
+
 <script>
+function toggleKrishiMenu(){
+  const menu=document.getElementById("mainMenu");
+  if(menu.hidden) openKrishiMenu(); else closeKrishiMenu();
+}
+function openKrishiMenu(){
+  const menu=document.getElementById("mainMenu");
+  const backdrop=document.getElementById("menuBackdrop");
+  menu.hidden=false; backdrop.hidden=false;
+  document.body.classList.add("kb-menu-open");
+  const button=document.querySelector(".kb-menu-button");
+  if(button){button.setAttribute("aria-expanded","true");button.setAttribute("aria-label","মেনু বন্ধ করুন");}
+}
+function closeKrishiMenu(){
+  const menu=document.getElementById("mainMenu");
+  const backdrop=document.getElementById("menuBackdrop");
+  if(menu) menu.hidden=true;
+  if(backdrop) backdrop.hidden=true;
+  document.body.classList.remove("kb-menu-open");
+  const button=document.querySelector(".kb-menu-button");
+  if(button){button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","মেনু খুলুন");}
+}
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeKrishiMenu();});
+
 const translations = {
 bn: {
 noticeHeading:"📢 গুরুত্বপূর্ণ বিজ্ঞপ্তি",
