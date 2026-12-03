@@ -1220,28 +1220,70 @@ async function kbSearchWeatherArea(){
  if(!query){status.textContent=t.choose;return;}
  status.textContent=t.searching;results.replaceChildren();
  try{
-  const bias=window.kbSelectedWeatherCoords||document.getElementById('district').value.split(',').map(Number);
-  const params=new URLSearchParams({q:query+', West Bengal, India',limit:'10',lat:String(bias[0]),lon:String(bias[1]),lang:lang});
-  const response=await fetch('https://photon.komoot.io/api/?'+params.toString(),{headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('geocoder');
-  const data=await response.json();
-  const matches=(data.features||[]).filter(f=>{
-   const p=f.properties||{};const country=String(p.country||'').toLowerCase(),state=String(p.state||'').toLowerCase();
-   return (!country||country.includes('india'))&&(!state||state.includes('west bengal')||state.includes('পশ্চিমবঙ্গ'));
-  }).slice(0,7);
-  if(!matches.length){status.textContent=t.empty;return;}
+  const districtSelect=document.getElementById('district');
+  const districtOption=districtSelect?.selectedOptions?.[0];
+  const districtName=districtOption?.dataset?.en||districtOption?.textContent?.trim()||'';
+  const bias=window.kbSelectedWeatherCoords||String(districtSelect?.value||'').split(',').map(Number);
+  const lat=Number(bias?.[0]),lon=Number(bias?.[1]);
+  // Use one stable language for geocoding in every app language.
+  // Place-name lookup should not fail merely because the UI is Bengali or Hindi.
+  const safeLang='en';
+  const photonQueries=[
+   query+(districtName?', '+districtName:'' )+', West Bengal, India',
+   query+', West Bengal, India',
+   query
+  ];
+  const photonTasks=photonQueries.map(async q=>{
+   const u=new URL('https://photon.komoot.io/api/');
+   u.searchParams.set('q',q);u.searchParams.set('limit','30');u.searchParams.set('lang',safeLang);
+   if(Number.isFinite(lat)&&Number.isFinite(lon)){u.searchParams.set('lat',String(lat));u.searchParams.set('lon',String(lon));u.searchParams.set('zoom','10');u.searchParams.set('location_bias_scale','0.1');}
+   const res=await fetch(u.toString(),{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('photon');
+   const json=await res.json();
+   return (json.features||[]).map(f=>{
+    const a=f.properties||{},c=f.geometry?.coordinates||[];if(c.length<2)return null;
+    return {name:a.name||a.locality||a.city||query,lat:Number(c[1]),lon:Number(c[0]),country:a.country||'',state:a.state||'',district:a.district||a.county||'',subarea:a.suburb||a.locality||'',source:'photon'};
+   }).filter(Boolean);
+  });
+  // GeoNames-backed search returns up to 100 same-name places, with district hierarchy.
+  const geoTask=(async()=>{
+   const u=new URL('https://geocoding-api.open-meteo.com/v1/search');
+   u.searchParams.set('name',query);u.searchParams.set('count','100');u.searchParams.set('countryCode','IN');u.searchParams.set('language','en');u.searchParams.set('format','json');
+   const res=await fetch(u.toString(),{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('geocoding');
+   const json=await res.json();
+   return (json.results||[]).map(a=>({name:a.name||query,lat:Number(a.latitude),lon:Number(a.longitude),country:a.country||'India',state:a.admin1||'',district:a.admin2||'',subarea:[a.admin4,a.admin3].filter(Boolean).join(', '),source:'openmeteo'})).filter(a=>Number.isFinite(a.lat)&&Number.isFinite(a.lon));
+  })();
+  const settled=await Promise.allSettled([...photonTasks,geoTask]);
+  let places=[];settled.forEach(x=>{if(x.status==='fulfilled')places.push(...x.value);});
+  // Only show Indian places in West Bengal. Keep all matching same-name villages,
+  // then rank the currently selected district first and nearby matches next.
+  places=places.filter(a=>{
+   const c=a.country.toLowerCase(),st=a.state.toLowerCase();
+   return (!c||c.includes('india')||c==='in')&&(!st||st.includes('west bengal')||st.includes('পশ্চিমবঙ্গ'));
+  });
+  const unique=new Map();
+  places.forEach(a=>{
+   const key=a.name.toLowerCase()+'|'+a.lat.toFixed(4)+'|'+a.lon.toFixed(4);
+   if(!unique.has(key))unique.set(key,a);
+  });
+  places=[...unique.values()];
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0980-\u09ff]/g,'');
+  const wanted=norm(query),districtNorm=norm(districtName);
+  const distance=a=>Number.isFinite(lat)&&Number.isFinite(lon)?Math.hypot((a.lat-lat)*111,(a.lon-lon)*111*Math.cos(lat*Math.PI/180)):9999;
+  places.sort((a,b)=>{
+   const exactA=norm(a.name)===wanted?1:0,exactB=norm(b.name)===wanted?1:0;
+   const districtA=districtNorm&&norm(a.district).includes(districtNorm)?1:0,districtB=districtNorm&&norm(b.district).includes(districtNorm)?1:0;
+   return (districtB-districtA)||(exactB-exactA)||(distance(a)-distance(b));
+  });
+  if(!places.length){status.textContent=t.empty;return;}
   status.textContent=t.choose;
-  matches.forEach(feature=>{
-   const p=feature.properties||{},coords=feature.geometry?.coordinates||[];
-   if(coords.length<2)return;
-   const name=p.name||p.locality||p.city||query;
-   const parts=[p.suburb,p.district,p.county,p.state,p.country].filter((v,i,a)=>v&&v!==name&&a.indexOf(v)===i);
+  places.slice(0,15).forEach(place=>{
+   const name=place.name,parts=[place.subarea,place.district,place.state,place.country].filter((v,i,a)=>v&&norm(v)!==norm(name)&&a.indexOf(v)===i);
    const label=[name,...parts].join(', ');
    const b=document.createElement('button');b.type='button';b.style.cssText='text-align:left;padding:11px;border:1px solid #d5e2d7;border-radius:9px;background:white;color:#183b25;font:inherit';
    const strong=document.createElement('strong');strong.textContent=name;b.appendChild(strong);
    const small=document.createElement('small');small.style.cssText='display:block;color:#53665a;margin-top:3px';small.textContent=parts.join(', ');b.appendChild(small);
    b.addEventListener('click',()=>{
-    window.kbSelectedWeatherCoords=[Number(coords[1]),Number(coords[0])];
+    window.kbSelectedWeatherCoords=[place.lat,place.lon];
     window.kbSelectedWeatherLabel=label;
     status.textContent=t.selected+': '+label;
     results.replaceChildren();
