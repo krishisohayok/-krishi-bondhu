@@ -1118,8 +1118,6 @@ try{const savedLang=localStorage.getItem('krishiBondhuLanguage');if(savedLang&&K
 ['cultivationModule','diseaseModule','fertilizerModule'].forEach((id,i)=>{const h=document.querySelector('#'+id+' > h2');if(h)h.id=['cultivationModuleTitle','diseaseModuleTitle','fertilizerModuleTitle'][i];});
 kbApplyModuleLanguage();
 
-</script>
-
 
 /* Final three-language content and village-level weather search. */
 const KB_DETAILED_GUIDES={
@@ -1268,6 +1266,8 @@ detectMyDistrict=function(showStatus){
 const kbPreviousFinalChangeLanguage=changeLanguage;
 changeLanguage=function(){kbPreviousFinalChangeLanguage();kbUpdateAreaSearchLanguage();};
 kbUpdateAreaSearchLanguage();
+
+</script>
 
 </body>
 </html>
