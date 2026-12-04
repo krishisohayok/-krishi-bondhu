@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.krishisohayok.twa",
+      "sha256_cert_fingerprints": [
+        "3C:C1:4D:0D:26:F9:F7:C4:74:59:4A:35:D8:CA:E3:1D:03:A0:9C:E6:46:67:33:A9:C1:EB:B3:6E:40:F5:06:4C"
+      ]
+    }
+  }
+]
